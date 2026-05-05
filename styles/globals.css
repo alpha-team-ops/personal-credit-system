@@ -1,0 +1,233 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant light (&:is(.light *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Geist', 'Geist Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50 transition-colors duration-200;
+  }
+  html, body {
+    @apply bg-background text-foreground transition-colors duration-200;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ─── Global Design System Tokens ─────────────────────────────────── */
+@layer components {
+
+  /* Surface cards — primary panels and sections */
+  .ds-card {
+    @apply rounded-[2.5rem] p-8 border transition-all duration-300;
+    @apply bg-white dark:bg-slate-900/50;
+    @apply border-slate-200 dark:border-slate-800;
+  }
+
+  /* Surface cards — dark/inverted hero panels */
+  .ds-card-dark {
+    @apply rounded-[2.5rem] p-8 border transition-all duration-300;
+    @apply bg-slate-900 dark:bg-slate-900;
+    @apply border-slate-800 dark:border-slate-800;
+    @apply text-white;
+  }
+
+  /* Inner inset panels (e.g. stats inside a card) */
+  .ds-inset {
+    @apply rounded-2xl p-4 transition-all duration-200;
+    @apply bg-slate-50 dark:bg-slate-800/60;
+    @apply border border-slate-100 dark:border-slate-700/50;
+  }
+
+  /* Page section headings */
+  .ds-section-title {
+    @apply text-[11px] font-black uppercase tracking-[0.2em];
+    @apply text-slate-400 dark:text-slate-500;
+  }
+
+  /* Page h1 */
+  .ds-page-title {
+    @apply text-4xl font-black tracking-tighter uppercase;
+    @apply text-slate-900 dark:text-slate-100;
+  }
+
+  /* Body label — small uppercase label */
+  .ds-label {
+    @apply text-[9px] font-black uppercase tracking-widest;
+    @apply text-slate-400 dark:text-slate-500;
+  }
+
+  /* Large value display (amounts, percentages) */
+  .ds-value {
+    @apply text-2xl font-black tabular-nums tracking-tight;
+    @apply text-slate-900 dark:text-slate-100;
+  }
+
+  /* Icon container — colored accent */
+  .ds-icon-box {
+    @apply h-10 w-10 rounded-xl flex items-center justify-center flex-shrink-0;
+  }
+  .ds-icon-box-lg {
+    @apply h-12 w-12 rounded-2xl flex items-center justify-center flex-shrink-0;
+  }
+
+  /* Icon box colors */
+  .ds-icon-blue  { @apply bg-blue-500/10 text-blue-500; }
+  .ds-icon-emerald { @apply bg-emerald-500/10 text-emerald-500; }
+  .ds-icon-amber { @apply bg-amber-500/10 text-amber-500; }
+  .ds-icon-red   { @apply bg-red-500/10 text-red-500; }
+  .ds-icon-purple { @apply bg-purple-500/10 text-purple-500; }
+  .ds-icon-slate { @apply bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400; }
+
+  /* Badge chips */
+  .ds-badge {
+    @apply text-[8px] font-black uppercase tracking-widest px-2.5 py-1 rounded-lg border;
+  }
+  .ds-badge-success { @apply text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20; }
+  .ds-badge-warning { @apply text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20; }
+  .ds-badge-error   { @apply text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/20; }
+  .ds-badge-info    { @apply text-blue-600 dark:text-blue-400 bg-blue-500/10 border-blue-500/20; }
+  .ds-badge-neutral { @apply text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700; }
+
+  /* Progress bar track */
+  .ds-progress-track {
+    @apply h-2.5 w-full rounded-full overflow-hidden;
+    @apply bg-slate-100 dark:bg-slate-800;
+    @apply border border-slate-200/50 dark:border-slate-700/30;
+  }
+
+  /* Divider line */
+  .ds-divider {
+    @apply border-t border-slate-100 dark:border-slate-800;
+  }
+
+  /* Scrollbar hide utility */
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ─── Shimmer animation ────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
