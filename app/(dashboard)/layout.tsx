@@ -20,9 +20,7 @@ export default function DashboardLayout({
       <MobileNav />
       <main className={cn(
         'transition-all duration-300 mt-20 min-h-screen',
-        'bg-gradient-to-b from-slate-950 to-slate-900',
-        'dark:from-slate-950 dark:to-slate-900',
-        'light:from-white light:to-slate-50',
+        'bg-background',
         'p-6 md:p-8',
         isSidebarCollapsed ? 'md:ml-20' : 'md:ml-64',
         'ml-0 pb-24 md:pb-8'

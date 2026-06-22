@@ -7,12 +7,12 @@ import {
   CreditCard, 
   Calendar, 
   Copy, 
-  ChevronRight, 
   ExternalLink,
-  ArrowRight
 } from 'lucide-react'
 import { useToast } from '@/lib/toast-context'
-import { typography, colors, iconSizes, getCardClasses } from '@/lib/design-tokens'
+import { typography, iconSizes } from '@/lib/design-tokens'
+import { CardWrapper, CardHeader, CardContent, CardFooter } from '@/components/ui/card-wrapper'
+import { CardTitle, CardValue, CardLabel, CardBadge, CardGrid, CardStat } from '@/components/cards/card-title'
 
 interface InstallmentCardProps {
   id: string
@@ -47,8 +47,13 @@ export function InstallmentCard({
   const progress = (currentMonth / totalMonths) * 100
   const totalPaid = originalPrice - remainingBalance
   
-  const handleCopyId = (e: React.MouseEvent) => {
-    e.stopPropagation()
+  const getStatusVariant = () => {
+    if (status === 'ON_TRACK') return 'success'
+    if (status === 'AT_RISK') return 'warning'
+    return 'error'
+  }
+
+  const handleCopyId = () => {
     navigator.clipboard.writeText(id)
     addToast({
       type: 'success',
@@ -59,112 +64,95 @@ export function InstallmentCard({
   }
 
   return (
-    <div className={cn(
-      getCardClasses('light'),
-      "p-6 md:p-8 backdrop-blur-md transition-all duration-300 relative overflow-hidden group",
-      "hover:border-emerald-500/30 active:scale-[0.99]"
-    )}>
-      <div className="flex flex-col gap-6 relative z-10">
-        {/* Header */}
-        <div className="flex items-start justify-between">
-          <div className="flex items-center gap-4">
-            <div className="h-12 w-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 group-hover:text-emerald-500 transition-colors">
-              <CreditCard className={iconSizes.lg} />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <h3 className={`${typography.h4} leading-none`}>{name}</h3>
-                <div className={cn(
-                  "flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[8px] font-black uppercase tracking-widest",
-                  status === 'ON_TRACK' ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20" :
-                  status === 'AT_RISK' ? "bg-amber-500/10 text-amber-500 border-amber-500/20" :
-                  "bg-red-500/10 text-red-500 border-red-500/20"
-                )}>
-                  {(status === 'ON_TRACK' || status === 'OVERDUE') && (
-                    <span className={cn(
-                      "w-1.5 h-1.5 rounded-full animate-pulse",
-                      status === 'ON_TRACK' ? "bg-emerald-500" : "bg-red-500"
-                    )} />
-                  )}
-                  {status.replace('_', ' ')}
-                </div>
-              </div>
-              <button 
-                onClick={handleCopyId}
-                className={`${typography.caption} flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors`}
-              >
-                ID: {id} <Copy className={iconSizes.xs} />
-              </button>
-            </div>
+    <CardWrapper interactive variant="elevated" className="p-6 md:p-8 relative overflow-hidden group flex flex-col">
+      <CardHeader border className="mb-6">
+        <CardTitle icon={
+          <div className="h-12 w-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+            <CreditCard className={iconSizes.lg} />
           </div>
-          <Button variant="ghost" size="icon" className="rounded-xl text-slate-400 hover:text-emerald-500">
+        }>
+          {name}
+          <button 
+            onClick={handleCopyId}
+            className="block text-xs text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 font-normal mt-1 flex items-center gap-1.5"
+          >
+            ID: {id} <Copy className={iconSizes.xs} />
+          </button>
+        </CardTitle>
+        <div className="flex items-center gap-2">
+          <CardBadge variant={getStatusVariant()} animated={status !== 'ON_TRACK'}>
+            {status.replace('_', ' ')}
+          </CardBadge>
+          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-lg text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400">
             <ExternalLink className={iconSizes.md} />
           </Button>
         </div>
+      </CardHeader>
 
-        {/* Progress Bar (BESAR & JELAS) */}
+      <CardContent className="mb-8 space-y-6">
         <div className="space-y-3">
           <div className="flex items-end justify-between">
-            <p className={`${typography.label} tracking-[0.1em]`}>
-              <span className="text-slate-900 dark:text-slate-100 font-black">{currentMonth}</span> / {totalMonths} Months Paid
-            </p>
-            <p className="text-sm font-black text-emerald-500 tabular-nums">{progress.toFixed(0)}%</p>
+            <CardLabel>{currentMonth} / {totalMonths} Months Paid</CardLabel>
+            <CardValue size="md" color="success">{progress.toFixed(0)}%</CardValue>
           </div>
-          <div className="relative h-4 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200 dark:border-slate-700/50">
-             <div 
-              className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-1000 ease-out shadow-[0_0_10px_rgba(16,185,129,0.3)]"
+          <div className="relative h-3 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200/30 dark:border-slate-700/30">
+            <div 
+              className="h-full bg-emerald-600 transition-all duration-1000 ease-out shadow-lg shadow-emerald-500/20"
               style={{ width: `${progress}%` }}
-             />
+            />
           </div>
         </div>
 
-        {/* Detail Grid (3x2) */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-6 py-6 border-y border-slate-100 dark:border-slate-800/50">
-          <div className="space-y-1">
-            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Remaining</p>
-            <p className="text-sm font-black text-red-500 tabular-nums">{formatRupiah(remainingBalance)}</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Total Paid</p>
-            <p className="text-sm font-black text-emerald-500 tabular-nums">{formatRupiah(totalPaid)}</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Installment</p>
-            <p className="text-sm font-black text-slate-900 dark:text-slate-100 tabular-nums">{formatRupiah(nextPaymentAmount)}</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Original Price</p>
-            <p className="text-xs font-bold text-slate-500 tabular-nums">{formatRupiah(originalPrice)}</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Interest ({interestType})</p>
-            <p className="text-xs font-bold text-slate-900 dark:text-slate-100">{interestRate}%/mo</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Admin Fee</p>
-            <p className="text-xs font-bold text-slate-500 tabular-nums">{formatRupiah(adminFee)}</p>
-          </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 py-4 border-t border-b border-slate-100/50 dark:border-slate-700/30">
+          <CardStat 
+            label="Remaining" 
+            value={formatRupiah(remainingBalance)} 
+          />
+          <CardStat 
+            label="Total Paid" 
+            value={formatRupiah(totalPaid)} 
+          />
+          <CardStat 
+            label="Installment" 
+            value={formatRupiah(nextPaymentAmount)} 
+          />
+          <CardStat 
+            label="Original Price" 
+            value={formatRupiah(originalPrice)} 
+          />
+          <CardStat 
+            label={`Interest (${interestType})`} 
+            value={`${interestRate}%/mo`} 
+          />
+          <CardStat 
+            label="Admin Fee" 
+            value={formatRupiah(adminFee)} 
+          />
         </div>
+      </CardContent>
 
-        {/* Footer Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex-1">
-            <div className="flex items-center gap-2 text-[9px] font-black text-slate-400 uppercase tracking-[0.15em] mb-1">
-              <Calendar className="h-3 w-3" />
-              <span>Next Payment: <span className="text-slate-900 dark:text-slate-100">{formatDate(nextPaymentDate)}</span></span>
-            </div>
-            <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Month {currentMonth + 1} • {formatRupiah(nextPaymentAmount)}</p>
+      <CardFooter border className="mt-auto pt-6 flex flex-col sm:flex-row gap-4">
+        <div className="flex-1">
+          <div className="flex items-center gap-2 text-[9px] font-black text-slate-400 uppercase tracking-widest mb-2">
+            <Calendar className="h-3.5 w-3.5" />
+            <span>Next Payment</span>
           </div>
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <Button size="sm" variant="outline" className="h-10 rounded-xl border-slate-200 dark:border-slate-700 font-black text-[9px] uppercase tracking-widest flex-1 sm:flex-none px-5 hover:bg-slate-50 dark:hover:bg-slate-800">
-              Pay Off Early
-            </Button>
-            <Button size="sm" className="h-10 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-[9px] uppercase tracking-widest flex-1 sm:flex-none px-6 shadow-lg shadow-emerald-500/20">
-              PAY NOW
-            </Button>
-          </div>
+          <p className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-1">
+            {formatDate(nextPaymentDate)}
+          </p>
+          <p className="text-[9px] text-slate-500 dark:text-slate-400">
+            Month {currentMonth + 1} • {formatRupiah(nextPaymentAmount)}
+          </p>
         </div>
-      </div>
-    </div>
+        <div className="flex items-center gap-2 w-full sm:w-auto">
+          <Button size="sm" variant="outline" className="h-10 rounded-lg border-slate-200 dark:border-slate-700 font-bold text-[9px] uppercase tracking-widest flex-1 sm:flex-none px-4 hover:bg-slate-50 dark:hover:bg-slate-800">
+            Pay Early
+          </Button>
+          <Button size="sm" className="h-10 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[9px] uppercase tracking-widest flex-1 sm:flex-none px-4 shadow-lg shadow-emerald-600/20">
+            PAY NOW
+          </Button>
+        </div>
+      </CardFooter>
+    </CardWrapper>
   )
 }
