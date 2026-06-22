@@ -39,28 +39,28 @@ export const typography = {
 // Backward compatibility while migrating to camelCase naming.
 export const colors = {
   // Text - uses semantic foreground colors from theme
-  textPrimary: 'text-slate-900 dark:text-slate-100',
-  textSecondary: 'text-slate-700 dark:text-slate-300',
+  textPrimary: 'text-slate-800 dark:text-slate-100',
+  textSecondary: 'text-slate-600 dark:text-slate-300',
   textTertiary: 'text-slate-500 dark:text-slate-400',
   textMuted: 'text-slate-400 dark:text-slate-500',
   textInverse: 'text-slate-100 dark:text-slate-900',
 
-  // Status colors - semantic
-  success: 'text-emerald-500',
-  successBg: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
-  error: 'text-red-500',
-  errorBg: 'bg-red-500/10 text-red-500 border-red-500/20',
-  warning: 'text-yellow-500',
-  warningBg: 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20',
-  info: 'text-blue-500',
-  infoBg: 'bg-blue-500/10 text-blue-500 border-blue-500/20',
+  // Status colors - semantic (softer versions)
+  success: 'text-emerald-600 dark:text-emerald-400',
+  successBg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-300/30 dark:border-emerald-500/30',
+  error: 'text-red-600 dark:text-red-400',
+  errorBg: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-300/30 dark:border-red-500/30',
+  warning: 'text-amber-600 dark:text-amber-400',
+  warningBg: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-300/30 dark:border-amber-500/30',
+  info: 'text-blue-600 dark:text-blue-400',
+  infoBg: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-300/30 dark:border-blue-500/30',
 
   // Account type icons
-  bankIcon: 'text-blue-500',
-  ewalletIcon: 'text-orange-500',
-  cashIcon: 'text-emerald-500',
-  virtualIcon: 'text-purple-500',
-  defaultIcon: 'text-slate-500',
+  bankIcon: 'text-blue-600 dark:text-blue-400',
+  ewalletIcon: 'text-purple-600 dark:text-purple-400',
+  cashIcon: 'text-emerald-600 dark:text-emerald-400',
+  virtualIcon: 'text-indigo-600 dark:text-indigo-400',
+  defaultIcon: 'text-slate-500 dark:text-slate-400',
 } as const;
 
 export const iconSizes = {
@@ -85,25 +85,25 @@ export const spacing = {
 
 export const cardStyles = {
   // Base card styling - use these as defaults
-  base: 'rounded-3xl border transition-all duration-500 ease-out',
-  backgroundLight: 'bg-white/80 dark:bg-slate-900/45 backdrop-blur-xl',
-  borderLight: 'border-slate-200/80 dark:border-white/5',
-  backgroundDark: 'bg-slate-50/60 dark:bg-slate-900/60 backdrop-blur-xl',
-  borderDark: 'border-slate-200/50 dark:border-white/5',
+  base: 'rounded-xl border transition-all duration-300 ease-out',
+  backgroundLight: 'bg-white/95 dark:bg-slate-800/40 backdrop-blur-md',
+  borderLight: 'border-blue-200/40 dark:border-blue-500/10',
+  backgroundDark: 'bg-slate-50/95 dark:bg-slate-800/50 backdrop-blur-md',
+  borderDark: 'border-blue-200/50 dark:border-blue-500/15',
 
   // Interactive states
   interactive:
-    'cursor-pointer hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)] dark:hover:bg-slate-900/60 hover:-translate-y-1 hover:border-slate-300/80 dark:hover:border-white/10 group transition-all duration-500 ease-out',
-  hover: 'hover:border-slate-300/80 dark:hover:border-white/10',
+    'cursor-pointer hover:shadow-[0_8px_24px_-8px_rgba(79,70,229,0.1)] dark:hover:shadow-[0_8px_24px_-8px_rgba(129,140,248,0.15)] hover:border-blue-300/60 dark:hover:border-blue-500/20 hover:-translate-y-0.5 group transition-all duration-300 ease-out',
+  hover: 'hover:border-blue-300/60 dark:hover:border-blue-500/20',
 } as const;
 
 export const badgeStyles = {
   base: 'inline-flex px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border',
-  success: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
-  error: 'bg-red-500/10 text-red-500 border-red-500/20',
-  warning: 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20',
-  info: 'bg-blue-500/10 text-blue-500 border-blue-500/20',
-  secondary: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+  success: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-300/30 dark:border-emerald-500/30',
+  error: 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-300/30 dark:border-red-500/30',
+  warning: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-300/30 dark:border-amber-500/30',
+  info: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-300/30 dark:border-blue-500/30',
+  secondary: 'bg-slate-200/50 text-slate-700 border-slate-300/50 dark:bg-slate-700/50 dark:text-slate-300 dark:border-slate-600/50',
 } as const;
 
 export const buttonSizes = {
@@ -119,46 +119,46 @@ export const buttonSizes = {
  */
 export const colorSchemas = {
   primary: {
-    light: 'bg-blue-500',
+    light: 'bg-blue-600',
     dark: 'bg-blue-400',
-    text: 'text-blue-500',
+    text: 'text-blue-600 dark:text-blue-400',
     bg: 'bg-blue-500/10',
-    border: 'border-blue-500/20',
+    border: 'border-blue-300/30 dark:border-blue-500/30',
   },
   secondary: {
-    light: 'bg-slate-500',
-    dark: 'bg-slate-400',
-    text: 'text-slate-500',
-    bg: 'bg-slate-500/10',
-    border: 'border-slate-500/20',
+    light: 'bg-indigo-600',
+    dark: 'bg-indigo-400',
+    text: 'text-indigo-600 dark:text-indigo-400',
+    bg: 'bg-indigo-500/10',
+    border: 'border-indigo-300/30 dark:border-indigo-500/30',
   },
   success: {
-    light: 'bg-emerald-500',
+    light: 'bg-emerald-600',
     dark: 'bg-emerald-400',
-    text: 'text-emerald-500',
+    text: 'text-emerald-600 dark:text-emerald-400',
     bg: 'bg-emerald-500/10',
-    border: 'border-emerald-500/20',
+    border: 'border-emerald-300/30 dark:border-emerald-500/30',
   },
   error: {
-    light: 'bg-red-500',
+    light: 'bg-red-600',
     dark: 'bg-red-400',
-    text: 'text-red-500',
+    text: 'text-red-600 dark:text-red-400',
     bg: 'bg-red-500/10',
-    border: 'border-red-500/20',
+    border: 'border-red-300/30 dark:border-red-500/30',
   },
   warning: {
-    light: 'bg-yellow-500',
-    dark: 'bg-yellow-400',
-    text: 'text-yellow-500',
-    bg: 'bg-yellow-500/10',
-    border: 'border-yellow-500/20',
+    light: 'bg-amber-600',
+    dark: 'bg-amber-400',
+    text: 'text-amber-600 dark:text-amber-400',
+    bg: 'bg-amber-500/10',
+    border: 'border-amber-300/30 dark:border-amber-500/30',
   },
   info: {
-    light: 'bg-blue-500',
+    light: 'bg-blue-600',
     dark: 'bg-blue-400',
-    text: 'text-blue-500',
+    text: 'text-blue-600 dark:text-blue-400',
     bg: 'bg-blue-500/10',
-    border: 'border-blue-500/20',
+    border: 'border-blue-300/30 dark:border-blue-500/30',
   },
 } as const;
 
@@ -229,15 +229,15 @@ export function getStatusBadgeClasses(status: string): {
     string,
     { container: string; text: string }
   > = {
-    'PAID': { container: 'bg-emerald-500/10', text: 'text-emerald-500' },
-    'UNPAID': { container: 'bg-red-500/10', text: 'text-red-500' },
-    'BILLED': { container: 'bg-yellow-500/10', text: 'text-yellow-500' },
-    'OVERDUE': { container: 'bg-red-500/10', text: 'text-red-500' },
-    'PENDING': { container: 'bg-blue-500/10', text: 'text-blue-500' },
-    'COMPLETED': { container: 'bg-emerald-500/10', text: 'text-emerald-500' },
+    'PAID': { container: 'bg-emerald-500/10', text: 'text-emerald-600 dark:text-emerald-400' },
+    'UNPAID': { container: 'bg-red-500/10', text: 'text-red-600 dark:text-red-400' },
+    'BILLED': { container: 'bg-amber-500/10', text: 'text-amber-600 dark:text-amber-400' },
+    'OVERDUE': { container: 'bg-red-500/10', text: 'text-red-600 dark:text-red-400' },
+    'PENDING': { container: 'bg-blue-500/10', text: 'text-blue-600 dark:text-blue-400' },
+    'COMPLETED': { container: 'bg-emerald-500/10', text: 'text-emerald-600 dark:text-emerald-400' },
   };
 
-  return statusMap[status] || { container: 'bg-slate-500/10', text: 'text-slate-500' };
+  return statusMap[status] || { container: 'bg-slate-500/10', text: 'text-slate-600 dark:text-slate-400' };
 }
 
 // Backward compatibility exports
