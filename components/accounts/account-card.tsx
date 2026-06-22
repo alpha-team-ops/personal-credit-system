@@ -2,7 +2,9 @@
 
 import { cn, formatRupiah } from '@/lib/utils'
 import { Building2, Smartphone, Banknote, Globe, CreditCard } from 'lucide-react'
-import { typography, colors, iconSizes, getAccountTypeIconColor, getCardClasses } from '@/lib/design-tokens'
+import { typography, iconSizes, getAccountTypeIconColor } from '@/lib/design-tokens'
+import { CardWrapper } from '@/components/ui/card-wrapper'
+import { CardTitle, CardValue, CardLabel, CardBadge } from '@/components/cards/card-title'
 
 interface AccountCardProps {
   id: string;
@@ -42,80 +44,63 @@ export function AccountCard({
   }
 
   const getTypeStyles = (type: string) => {
-    const styles: Record<string, { label: string; color: string; bg: string; border: string }> = {
-      'bank': { 
-        label: 'BANK', 
-        color: 'text-blue-500', 
-        bg: 'bg-blue-500/10', 
-        border: 'border-blue-500/20' 
-      },
-      'ewallet': { 
-        label: 'E-WALLET', 
-        color: 'text-orange-500', 
-        bg: 'bg-orange-500/10', 
-        border: 'border-orange-500/20' 
-      },
-      'cash': { 
-        label: 'PHYSICAL', 
-        color: 'text-emerald-500', 
-        bg: 'bg-emerald-500/10', 
-        border: 'border-emerald-500/20' 
-      },
-      'virtual': { 
-        label: 'VIRTUAL', 
-        color: 'text-purple-500', 
-        bg: 'bg-purple-500/10', 
-        border: 'border-purple-500/20' 
-      },
+    const styles: Record<string, { label: string; variant: 'info' | 'warning' | 'success' | 'error' | 'secondary'; bg: string }> = {
+      'bank': { label: 'BANK', variant: 'info', bg: 'bg-blue-500/10' },
+      'ewallet': { label: 'E-WALLET', variant: 'warning', bg: 'bg-amber-500/10' },
+      'cash': { label: 'PHYSICAL', variant: 'success', bg: 'bg-emerald-500/10' },
+      'virtual': { label: 'VIRTUAL', variant: 'info', bg: 'bg-indigo-500/10' },
     }
-    return styles[type] || { label: 'ACCOUNT', color: 'text-slate-500', bg: 'bg-slate-500/10', border: 'border-slate-500/20' }
+    return styles[type] || { label: 'ACCOUNT', variant: 'secondary' as const, bg: 'bg-slate-500/10' }
   }
 
   const style = getTypeStyles(type)
 
   return (
-    <div
-      onClick={() => onClick?.(id)}
+    <CardWrapper
+      interactive
+      variant={isSelected ? 'elevated' : 'default'}
       className={cn(
-        getCardClasses('light'),
-        "p-6 relative overflow-hidden group flex flex-col h-full cursor-pointer transition-all",
-        isSelected 
-          ? 'ring-2 ring-blue-500 border-blue-500' 
-          : 'hover:border-slate-300 dark:hover:border-slate-600'
-      )}>
-      <div className="flex items-start justify-between mb-4">
-        <div className="flex flex-col">
-          <p className={typography.label}>{style.label}</p>
-          <h3 className={typography.h4}>{name}</h3>
-        </div>
-        <div className={cn(style.bg, style.border, "p-2 rounded-lg border")}>
-          {getIcon(type)}
-        </div>
+        'p-6 flex flex-col h-full cursor-pointer relative overflow-hidden group',
+        isSelected && 'ring-2 ring-blue-500 dark:ring-blue-400 border-blue-400 dark:border-blue-500'
+      )}
+      onClick={() => onClick?.(id)}
+    >
+      <div className="flex items-start justify-between mb-6 relative z-10">
+        <CardTitle icon={
+          <div className={cn(style.bg, 'p-2.5 rounded-xl group-hover:scale-110 transition-transform')}>
+            {getIcon(type)}
+          </div>
+        }>
+          {name}
+          <span className="block text-xs text-slate-500 dark:text-slate-400 font-normal mt-0.5">
+            {style.label}
+          </span>
+        </CardTitle>
       </div>
 
-      <div className="space-y-3 mb-4">
+      <div className="space-y-4 flex-1">
         <div>
-          <p className={typography.labelSmall}>Account Balance</p>
-          <p className="text-xl font-black text-emerald-500 tabular-nums">{formatRupiah(balance)}</p>
+          <CardLabel>Account Balance</CardLabel>
+          <CardValue size="lg" color="success">{formatRupiah(balance)}</CardValue>
         </div>
-        <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
-          <div className="flex justify-between items-center">
-            <span className={typography.caption}>•••• {accountNumber}</span>
-            <span className={colors.textMuted}>{updatedAt}</span>
+
+        <div className="pt-4 border-t border-slate-100/50 dark:border-slate-700/30">
+          <div className="space-y-2 text-xs">
+            <div className="flex justify-between">
+              <span className="text-slate-500 dark:text-slate-400">Card Number</span>
+              <code className="font-mono font-bold text-slate-900 dark:text-slate-100">•••• {accountNumber}</code>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-500 dark:text-slate-400">Updated</span>
+              <span className="text-slate-600 dark:text-slate-300">{updatedAt}</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="mt-auto">
-        <span className={cn(
-          "text-[8px] font-black uppercase tracking-widest px-2 py-1 rounded border",
-          style.bg,
-          style.border,
-          style.color
-        )}>
-          {style.label}
-        </span>
+      <div className="mt-6 pt-4 border-t border-slate-100/50 dark:border-slate-700/30">
+        <CardBadge variant={style.variant}>{style.label}</CardBadge>
       </div>
-    </div>
+    </CardWrapper>
   )
 }

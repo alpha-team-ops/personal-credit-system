@@ -4,8 +4,9 @@ import { Button } from '@/components/ui/button'
 import { cn, formatRupiah, formatDate, daysBetween } from '@/lib/utils'
 import { AlertTriangle, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
-import { Progress } from '@/components/ui/progress'
-import { typography, colors, iconSizes, getCardClasses } from '@/lib/design-tokens'
+import { typography, iconSizes } from '@/lib/design-tokens'
+import { CardWrapper, CardContent, CardFooter } from '@/components/ui/card-wrapper'
+import { CardLabel, CardValue, CardBadge } from '@/components/cards/card-title'
 
 interface CurrentBillCardProps {
   billId?: string;
@@ -32,84 +33,86 @@ export function CurrentBillCard({
   const paymentProgress = (paidAmount / totalAmount) * 100
 
   return (
-    <div className={cn(
-      getCardClasses('dark'),
-      "p-6 h-full flex flex-col relative overflow-hidden transition-all duration-300",
-      isOverdue 
-        ? "border-red-500/50 dark:border-red-500 bg-red-500/5 dark:bg-red-500/10 animate-pulse-subtle" 
-        : "border-slate-200 dark:border-slate-700"
+    <CardWrapper variant={isOverdue ? 'elevated' : 'default'} className={cn(
+      "p-6 h-full flex flex-col relative overflow-hidden",
+      isOverdue && "border-red-300/50 dark:border-red-500/30 bg-red-500/5 dark:bg-red-500/8"
     )}>
-      <style jsx global>{`
-        @keyframes pulse-subtle {
-          0%, 100% { border-color: rgba(239, 68, 68, 1); }
-          50% { border-color: rgba(239, 68, 68, 0.4); }
-        }
-        .animate-pulse-subtle {
-          animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-        }
-      `}</style>
-
-      <div className="flex items-start justify-between mb-4">
-        <div>
-          <p className={typography.label}>
-            Current Bill
-          </p>
-          <h3 className={cn(typography.h3, "tabular-nums tracking-tight")}>
+      <div className="flex items-start justify-between mb-6">
+        <div className="flex-1">
+          <CardLabel>Current Bill</CardLabel>
+          <CardValue size="xl" color={isOverdue ? 'error' : 'primary'}>
             {formatRupiah(totalAmount)}
-          </h3>
+          </CardValue>
         </div>
         {isOverdue && (
-          <AlertTriangle className={`${iconSizes.md} text-red-500`} />
-        )}
-      </div>
-
-      <div className="space-y-2 mb-6">
-        <div className="flex justify-between text-[11px] font-bold uppercase tracking-wide">
-          <span className={colors.textTertiary}>Principal</span>
-          <span className={`${colors.textPrimary} font-black`}>{formatRupiah(principal)}</span>
-        </div>
-        <div className="flex justify-between text-[11px] font-bold uppercase tracking-wide">
-          <span className={colors.textTertiary}>Interest</span>
-          <span className={`${colors.textPrimary} font-black`}>{formatRupiah(interest)}</span>
-        </div>
-        {isOverdue && (
-          <div className="flex justify-between text-[11px] font-bold text-red-500 uppercase">
-            <span>Penalty</span>
-            <span className="font-black">{formatRupiah(penalty)}</span>
+          <div className="p-2 rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 flex-shrink-0">
+            <AlertTriangle className={iconSizes.md} />
           </div>
         )}
       </div>
 
-      <div className="flex flex-col gap-3 mb-6 mt-auto">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Due Date</span>
-            <span className="text-xs font-bold text-slate-700 dark:text-slate-300">{formatDate(dueDate)}</span>
+      <CardContent className="mb-6 space-y-3">
+        <div className="flex justify-between text-xs">
+          <span className="text-slate-600 dark:text-slate-400 font-bold">Principal</span>
+          <span className="font-black text-slate-900 dark:text-slate-100">{formatRupiah(principal)}</span>
+        </div>
+        <div className="flex justify-between text-xs">
+          <span className="text-slate-600 dark:text-slate-400 font-bold">Interest</span>
+          <span className="font-black text-slate-900 dark:text-slate-100">{formatRupiah(interest)}</span>
+        </div>
+        {isOverdue && (
+          <div className="flex justify-between text-xs pt-2 border-t border-red-200 dark:border-red-500/20">
+            <span className="font-bold text-red-600 dark:text-red-400">Penalty</span>
+            <span className="font-black text-red-600 dark:text-red-400">{formatRupiah(penalty)}</span>
           </div>
-          <span className={cn(
-            "text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest",
-            isOverdue ? "bg-red-500 text-white animate-pulse" : "bg-emerald-500/10 text-emerald-500"
-          )}>
-            {isOverdue ? `${Math.abs(daysUntilDue)} DAYS OVERDUE` : `${daysUntilDue} DAYS REMAINING`}
-          </span>
+        )}
+      </CardContent>
+
+      <div className="mb-6 pt-4 border-t border-slate-100/50 dark:border-slate-700/30 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex-1">
+            <CardLabel>Due Date</CardLabel>
+            <p className="text-sm font-bold text-slate-900 dark:text-slate-100">
+              {formatDate(dueDate)}
+            </p>
+          </div>
+          <CardBadge 
+            variant={isOverdue ? 'error' : 'success'}
+            animated={isOverdue}
+          >
+            {isOverdue ? `${Math.abs(daysUntilDue)}D OVERDUE` : `${daysUntilDue}D LEFT`}
+          </CardBadge>
         </div>
 
-        <div className="space-y-1.5">
-          <div className="flex justify-between text-[10px] font-bold">
-            <span className={colors.textTertiary}>PAYMENT PROGRESS</span>
-            <span className={colors.textSecondary}>
-              {formatRupiah(paidAmount)} / {formatRupiah(totalAmount)} ({paymentProgress.toFixed(0)}%)
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <CardLabel>Payment Progress</CardLabel>
+            <span className="text-xs font-black text-slate-900 dark:text-slate-100">
+              {paymentProgress.toFixed(0)}%
             </span>
           </div>
-          <Progress value={paymentProgress} className="h-1.5 bg-slate-100 dark:bg-slate-800" />
+          <div className="relative h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden border border-slate-200/30 dark:border-slate-700/30">
+            <div 
+              className={cn(
+                'h-full transition-all duration-1000 ease-out shadow-lg',
+                isOverdue ? 'bg-red-600 shadow-red-500/20' : 'bg-emerald-600 shadow-emerald-500/20'
+              )}
+              style={{ width: `${paymentProgress}%` }}
+            />
+          </div>
+          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+            {formatRupiah(paidAmount)} of {formatRupiah(totalAmount)}
+          </p>
         </div>
       </div>
 
-      <div className="flex flex-col gap-2">
+      <CardFooter border={false} className="mt-auto pt-6 border-t border-slate-100/50 dark:border-slate-700/30 flex-col gap-3">
         <Button
           className={cn(
-            "w-full rounded-xl font-black uppercase tracking-widest text-xs py-5",
-            isOverdue ? "bg-red-500 hover:bg-red-600 text-white" : "bg-amber-500 hover:bg-amber-600 text-white"
+            "w-full rounded-lg font-black uppercase tracking-widest text-xs py-5 transition-all",
+            isOverdue 
+              ? "bg-red-600 hover:bg-red-700 text-white" 
+              : "bg-blue-600 hover:bg-blue-700 text-white"
           )}
         >
           Pay Now
@@ -118,13 +121,13 @@ export function CurrentBillCard({
           variant="outline"
           size="sm"
           asChild
-          className="w-full border-slate-200 dark:border-slate-700 text-slate-500 text-[10px] uppercase font-bold"
+          className="w-full rounded-lg border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-[10px] uppercase font-bold hover:text-slate-900 dark:hover:text-slate-100 transition-colors"
         >
           <Link href={`/bills/${billId}`} className="flex items-center justify-center gap-1">
             View Details <ChevronRight className={iconSizes.xs} />
           </Link>
         </Button>
-      </div>
-    </div>
+      </CardFooter>
+    </CardWrapper>
   )
 }
