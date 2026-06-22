@@ -33,6 +33,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { useToast } from '@/lib/toast-context'
+import { typography } from '@/lib/design-tokens'
 
 type BotMode = 'FRIENDLY' | 'PROFESSIONAL' | 'STRICT' | 'AGGRESSIVE'
 type Language = 'id' | 'en'
@@ -110,8 +111,8 @@ export default function BotSettingsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tighter uppercase">Bot Configuration</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-2 font-bold text-sm uppercase tracking-wider">Personality, schedule, escalation rules, and test runner</p>
+          <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100`}>Bot Configuration</h1>
+          <p className={typography.pageSubtitle}>Personality, schedule, escalation rules, and test runner</p>
         </div>
         <Button onClick={handleSave} className="h-12 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-black text-[10px] uppercase tracking-widest px-8 shadow-lg shadow-blue-500/20 self-start md:self-auto">
           Save All Settings
@@ -129,8 +130,8 @@ export default function BotSettingsPage() {
                 <Bot className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">Personality Settings</h3>
-                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Default mode and language</p>
+                <h3 className={typography.cardTitle}>Personality Settings</h3>
+                <p className={typography.cardSubtitle}>Default mode and language</p>
               </div>
             </div>
 
@@ -187,8 +188,8 @@ export default function BotSettingsPage() {
                 <MessageSquare className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">Message Templates</h3>
-                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Customize per-mode message content</p>
+                <h3 className={typography.cardTitle}>Message Templates</h3>
+                <p className={typography.cardSubtitle}>Customize per-mode message content</p>
               </div>
             </div>
 
@@ -236,8 +237,8 @@ export default function BotSettingsPage() {
                 <Clock className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">Send Schedule</h3>
-                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Time and frequency configuration</p>
+                <h3 className={typography.cardTitle}>Send Schedule</h3>
+                <p className={typography.cardSubtitle}>Time and frequency configuration</p>
               </div>
             </div>
 
@@ -282,8 +283,8 @@ export default function BotSettingsPage() {
                 <Zap className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white uppercase tracking-tight">Escalation Rules</h3>
-                <p className="text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-widest">Per-stage bot behavior</p>
+                <h3 className={typography.cardTitle}>Escalation Rules</h3>
+                <p className={typography.cardSubtitle}>Per-stage bot behavior</p>
               </div>
             </div>
 
@@ -348,8 +349,8 @@ export default function BotSettingsPage() {
                 <Send className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">Test Bot</h3>
-                <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Send a live test reminder</p>
+                <h3 className={typography.cardTitle}>Test Bot</h3>
+                <p className={typography.cardSubtitle}>Send a live test reminder</p>
               </div>
             </div>
 

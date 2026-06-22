@@ -12,7 +12,7 @@ import {
   ArrowRight
 } from 'lucide-react'
 import { useToast } from '@/lib/toast-context'
-import { TYPOGRAPHY, COLORS, ICON_SIZES, getCardClasses } from '@/lib/design-tokens'
+import { typography, colors, iconSizes, getCardClasses } from '@/lib/design-tokens'
 
 interface InstallmentCardProps {
   id: string
@@ -69,11 +69,11 @@ export function InstallmentCard({
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-4">
             <div className="h-12 w-12 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 group-hover:text-emerald-500 transition-colors">
-              <CreditCard className={ICON_SIZES.lg} />
+              <CreditCard className={iconSizes.lg} />
             </div>
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <h3 className={`${TYPOGRAPHY.h4} leading-none`}>{name}</h3>
+                <h3 className={`${typography.h4} leading-none`}>{name}</h3>
                 <div className={cn(
                   "flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[8px] font-black uppercase tracking-widest",
                   status === 'ON_TRACK' ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20" :
@@ -91,21 +91,21 @@ export function InstallmentCard({
               </div>
               <button 
                 onClick={handleCopyId}
-                className={`${TYPOGRAPHY.caption} flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors`}
+                className={`${typography.caption} flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors`}
               >
-                ID: {id} <Copy className={ICON_SIZES.xs} />
+                ID: {id} <Copy className={iconSizes.xs} />
               </button>
             </div>
           </div>
           <Button variant="ghost" size="icon" className="rounded-xl text-slate-400 hover:text-emerald-500">
-            <ExternalLink className={ICON_SIZES.md} />
+            <ExternalLink className={iconSizes.md} />
           </Button>
         </div>
 
         {/* Progress Bar (BESAR & JELAS) */}
         <div className="space-y-3">
           <div className="flex items-end justify-between">
-            <p className={`${TYPOGRAPHY.label} tracking-[0.1em]`}>
+            <p className={`${typography.label} tracking-[0.1em]`}>
               <span className="text-slate-900 dark:text-slate-100 font-black">{currentMonth}</span> / {totalMonths} Months Paid
             </p>
             <p className="text-sm font-black text-emerald-500 tabular-nums">{progress.toFixed(0)}%</p>

@@ -25,6 +25,7 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useRouter } from 'next/navigation'
+import { typography } from '@/lib/design-tokens'
 
 type Tab =
   | 'profile'
@@ -77,8 +78,8 @@ export default function SettingsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tighter uppercase">Settings</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-2 font-bold text-sm uppercase tracking-wider">Configure your account, billing, and preferences</p>
+          <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100`}>Settings</h1>
+          <p className={typography.pageSubtitle}>Configure your account, billing, and preferences</p>
         </div>
         <Button
           onClick={handleLogout}
@@ -162,8 +163,8 @@ export default function SettingsPage() {
                   <activeItem.icon className="h-6 w-6" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">{activeItem.label}</h2>
-                  <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{activeItem.desc}</p>
+                  <h2 className={typography.cardTitle}>{activeItem.label}</h2>
+                  <p className={typography.cardSubtitle}>{activeItem.desc}</p>
                 </div>
               </div>
             )}

@@ -85,26 +85,27 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: { isCollapsed: boolean,
   return (
     <aside
       className={cn(
-        'fixed left-0 top-0 h-screen flex-col transition-all duration-300 z-50 hidden md:flex',
-        'bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 border-r border-slate-700/50',
-        'dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 dark:border-slate-700/50',
-        'light:from-white light:via-slate-50 light:to-white ',
+        'fixed left-0 top-0 h-screen flex-col transition-all duration-500 ease-out z-50 hidden md:flex',
+        'backdrop-blur-xl border-r',
+        'bg-slate-900/60 border-slate-800/80',
+        'dark:bg-slate-950/60 dark:border-white/5',
+        'light:bg-white/70 light:border-slate-200/80',
         isCollapsed ? 'w-20 cursor-pointer group/sidebar' : 'w-64'
       )}
       onClick={() => isCollapsed && setIsCollapsed(false)}
     >
       {/* Header */}
       <div className={cn(
-        "h-20 flex items-center border-b border-slate-200 dark:border-slate-700/50 transition-all duration-300 flex-shrink-0 px-4",
+        "h-20 flex items-center border-b border-slate-200/50 dark:border-white/5 transition-all duration-300 flex-shrink-0 px-4",
         isCollapsed ? "justify-center" : "justify-between"
       )}>
         <div className={cn("flex items-center gap-3 transition-all duration-300", isCollapsed ? "scale-110" : "")}>
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <CreditCard className="w-6 h-6 text-white" />
           </div>
           {!isCollapsed && (
             <div className="animate-in fade-in slide-in-from-left-2 duration-300">
-              <h1 className="text-sm font-black text-slate-100 dark:text-slate-100 light:text-slate-900 tracking-tight">CreditSys</h1>
+              <h1 className="text-sm font-black text-slate-900 dark:text-slate-100 tracking-tight">CreditSys</h1>
               <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest">Dashboard</p>
             </div>
           )}
@@ -125,14 +126,12 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: { isCollapsed: boolean,
         )}
       </div>
 
-
-
       {/* Navigation */}
       <nav className="flex-1 px-3 py-4 space-y-6 overflow-y-auto custom-scrollbar">
         {navSections.map((section, idx) => (
           <div key={idx} className="space-y-2">
             {!isCollapsed && (
-              <p className="px-4 text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-3 opacity-60">
+              <p className="px-4 text-[10px] font-bold text-slate-500 dark:text-slate-500 uppercase tracking-[0.2em] mb-3 opacity-60">
                 {section.title}
               </p>
             )}
@@ -165,16 +164,17 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: { isCollapsed: boolean,
                     href={item.href}
                     title={isCollapsed ? item.label : ""}
                     className={cn(
-                      'flex items-center rounded-xl transition-all duration-300',
+                      'flex items-center rounded-2xl transition-all duration-300 ease-out',
                       'relative group overflow-hidden',
-                      isCollapsed ? "justify-center w-12 h-12 mx-auto" : "gap-3 px-4 py-3",
+                      isCollapsed ? "justify-center w-12 h-12 mx-auto" : "gap-3 px-4 py-3.5",
                       active
-                        ? 'bg-emerald-500/10 text-emerald-400 shadow-[inset_0_0_20px_rgba(16,185,129,0.05)]'
+                        ? 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 shadow-[inset_0_0_20px_rgba(16,185,129,0.05)] border border-emerald-500/20 dark:border-emerald-500/20'
                         : cn(
-                            'text-slate-400',
-                            'dark:hover:bg-slate-800/50 dark:hover:text-slate-200',
-                            'light:hover:bg-slate-100 light:hover:text-slate-900'
-                          )
+                            'text-slate-500 dark:text-slate-400 border border-transparent',
+                            'dark:hover:bg-white/5 dark:hover:text-slate-200',
+                            'light:hover:bg-slate-500/5 light:hover:text-slate-900'
+                          ),
+                      !isCollapsed && 'hover:translate-x-1 active:scale-98'
                     )}
                   >
                     {/* Active Indicator Bar - Sleeker with Glow */}
@@ -182,18 +182,18 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: { isCollapsed: boolean,
                       <div className={cn(
                         "absolute top-1/2 -translate-y-1/2 bg-emerald-500 rounded-full",
                         "shadow-[0_0_15px_rgba(16,185,129,0.8),0_0_30px_rgba(16,185,129,0.4)]",
-                        isCollapsed ? "left-0 w-1.5 h-10" : "left-0 w-1 h-6"
+                        isCollapsed ? "left-0 w-1.5 h-10" : "left-0 w-1.5 h-6"
                       )} />
                     )}
                     <Icon className={cn(
                       'w-5 h-5 flex-shrink-0 transition-all duration-300',
-                      active ? 'text-emerald-400 drop-shadow-[0_0_8px_rgba(16,185,129,0.5)]' : 'text-slate-400'
+                      active ? 'text-emerald-500 dark:text-emerald-400 drop-shadow-[0_0_8px_rgba(16,185,129,0.5)]' : 'text-slate-400 dark:text-slate-500'
                     )} />
                     {!isCollapsed && (
                       <>
                         <span className={cn(
                           'text-sm font-semibold flex-1 tracking-tight',
-                          active ? 'text-emerald-400' : 'text-slate-400 dark:group-hover:text-slate-200 light:group-hover:text-slate-900'
+                          active ? 'text-emerald-500 dark:text-emerald-400 font-bold' : 'text-slate-600 dark:text-slate-400 dark:group-hover:text-slate-200 light:group-hover:text-slate-900'
                         )}>
                           {item.label}
                         </span>
@@ -212,12 +212,11 @@ export function Sidebar({ isCollapsed, setIsCollapsed }: { isCollapsed: boolean,
               })}
             </div>
             {idx < navSections.length - 1 && !isCollapsed && (
-              <div className="mx-4 mt-4 h-px bg-gradient-to-r from-transparent via-slate-700/50 to-transparent" />
+              <div className="mx-4 mt-4 h-px bg-gradient-to-r from-transparent via-slate-200 dark:via-slate-800 to-transparent" />
             )}
           </div>
         ))}
       </nav>
-
     </aside>
   )
 }

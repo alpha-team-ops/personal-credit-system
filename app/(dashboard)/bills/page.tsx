@@ -7,6 +7,7 @@ import { BillBreakdown } from '@/components/bills/bill-breakdown'
 import { PaymentSimulation } from '@/components/bills/payment-simulation'
 import { AutoDebitModal } from '@/components/bills/auto-debit-modal'
 import { cn, formatRupiah } from '@/lib/utils'
+import { typography } from '@/lib/design-tokens'
 import { 
   AlertTriangle, 
   FileText, 
@@ -85,8 +86,8 @@ export default function BillsPage() {
       <div className="flex flex-col gap-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div>
-            <h1 className="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tighter uppercase">Billing Center</h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-2 font-bold text-sm uppercase tracking-wider">Manage statements, simulations, and auto-payments</p>
+            <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100`}>Billing Center</h1>
+            <p className={typography.pageSubtitle}>Manage statements, simulations, and auto-payments</p>
           </div>
           <div className="flex items-center gap-3">
              <Button variant="outline" className="h-12 rounded-xl border-slate-200 dark:border-slate-700 font-black text-[10px] uppercase tracking-widest px-6 bg-white dark:bg-slate-900/50 backdrop-blur-sm">
@@ -212,7 +213,7 @@ export default function BillsPage() {
 
                  <div className="space-y-8">
                     <div className="flex items-center justify-between">
-                       <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Interest Simulation Tool</h2>
+                 <h2 className={typography.sectionTitle}>Interest Simulation Tool</h2>
                        <div className="h-px flex-1 mx-6 bg-gradient-to-r from-slate-200 dark:from-slate-800 to-transparent" />
                     </div>
                     <PaymentSimulation totalBill={selectedBill.totalAmount} interestRate={2.25} />

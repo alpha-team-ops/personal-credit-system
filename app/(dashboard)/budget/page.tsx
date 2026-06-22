@@ -20,6 +20,7 @@ import {
   Bot
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { typography } from '@/lib/design-tokens'
 
 const MOCK_CATEGORIES = [
   { category: 'Makanan & Groceries', limit: 3500000, spent: 2800000, icon: Utensils },
@@ -63,8 +64,8 @@ export default function BudgetPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tighter uppercase">Smart Budgeting</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-2 font-bold text-sm uppercase tracking-wider">Control your spending limits per category</p>
+          <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100`}>Smart Budgeting</h1>
+          <p className={typography.pageSubtitle}>Control your spending limits per category</p>
         </div>
         <div className="flex items-center gap-3">
            <Button variant="outline" className="h-12 rounded-xl border-slate-200 dark:border-slate-700 font-black text-[10px] uppercase tracking-widest px-6 bg-white dark:bg-slate-900/50 backdrop-blur-sm">
@@ -92,7 +93,7 @@ export default function BudgetPage() {
         {/* Category Grid */}
         <div className="xl:col-span-2 space-y-8">
            <div className="flex items-center justify-between">
-              <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Category Distribution</h2>
+              <h2 className={typography.sectionTitle}>Category Distribution</h2>
               <div className="h-px flex-1 mx-6 bg-gradient-to-r from-slate-200 dark:from-slate-800 to-transparent" />
               <Button variant="ghost" className="text-[10px] font-black text-blue-500 uppercase tracking-widest">
                  View History
@@ -114,7 +115,7 @@ export default function BudgetPage() {
         {/* Alerts & Smart Insights */}
         <div className="space-y-8">
           <div className="flex items-center justify-between">
-            <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Live Alerts</h2>
+            <h2 className={typography.sectionTitle}>Live Alerts</h2>
             <div className="h-px flex-1 ml-6 bg-gradient-to-r from-slate-200 dark:from-slate-800 to-transparent" />
           </div>
           <BudgetAlertList alerts={MOCK_ALERTS} />

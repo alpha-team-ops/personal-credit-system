@@ -4,6 +4,7 @@ import { InstallmentSection } from '@/components/bills/installment-section'
 import { PenaltyBox } from '@/components/bills/penalty-box'
 import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
+import { typography } from '@/lib/design-tokens'
 
 interface BillData {
   id: string;
@@ -239,7 +240,7 @@ export default async function BillDetailPage({
       {/* Installment Section */}
       {bill.installments.length > 0 && (
         <div>
-          <h2 className="text-2xl font-bold text-slate-100 mb-6">Installment Plans</h2>
+          <h2 className={`${typography.cardTitle} mb-6`}>Installment Plans</h2>
           <InstallmentSection installments={bill.installments} />
         </div>
       )}

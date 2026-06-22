@@ -4,14 +4,12 @@ import { cn } from '@/lib/utils'
 import { 
   AlertTriangle, 
   Info, 
-  TrendingUp, 
-  Clock, 
   Bot, 
   ChevronRight,
-  Zap,
   ArrowRight
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { typography } from '@/lib/design-tokens'
 
 interface BudgetAlert {
   id: string
@@ -38,8 +36,8 @@ export function BudgetAlertList({ alerts }: BudgetAlertListProps) {
             <Bot className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">Smart Budget Alerts</h3>
-            <p className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">AI Insights & Reminders</p>
+            <h3 className={typography.cardTitle}>Smart Budget Alerts</h3>
+            <p className={typography.cardSubtitle}>AI Insights & Reminders</p>
           </div>
         </div>
         <Button variant="ghost" className="text-[10px] font-black text-blue-500 uppercase tracking-widest">Mark All as Read</Button>

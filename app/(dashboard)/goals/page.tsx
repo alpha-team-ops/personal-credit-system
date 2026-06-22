@@ -19,6 +19,7 @@ import {
   Landmark
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { typography } from '@/lib/design-tokens'
 
 const MOCK_GOALS = [
   {
@@ -80,8 +81,8 @@ export default function GoalsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tighter uppercase">Savings Goals</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-2 font-bold text-sm uppercase tracking-wider">Track your financial milestones and auto-allocations</p>
+          <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100`}>Savings Goals</h1>
+          <p className={typography.pageSubtitle}>Track your financial milestones and auto-allocations</p>
         </div>
         <Button
           onClick={() => setIsModalOpen(true)}
@@ -205,7 +206,7 @@ export default function GoalsPage() {
       {/* Timeline Section */}
       <div className="space-y-8">
         <div className="flex items-center justify-between">
-          <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Achievement Timeline</h2>
+          <h2 className={typography.sectionTitle}>Achievement Timeline</h2>
           <div className="h-px flex-1 mx-6 bg-gradient-to-r from-slate-200 dark:from-slate-800 to-transparent" />
         </div>
 

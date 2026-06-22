@@ -3,6 +3,7 @@
 import { cn, formatRupiah } from '@/lib/utils'
 import { Progress } from '@/components/ui/progress'
 import { Wallet, TrendingDown, Clock, ArrowUpRight, Zap } from 'lucide-react'
+import { typography } from '@/lib/design-tokens'
 
 interface BudgetSummaryProps {
   totalBudget: number
@@ -30,8 +31,8 @@ export function BudgetSummary({ totalBudget, totalSpent, daysRemaining }: Budget
                  <Wallet className="h-6 w-6" />
               </div>
               <div>
-                 <h3 className="text-xl font-black tracking-tight uppercase">Monthly Budget</h3>
-                 <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Spending Status Overview</p>
+                 <h3 className={typography.cardTitle}>Monthly Budget</h3>
+                 <p className={typography.cardSubtitle}>Spending Status Overview</p>
               </div>
            </div>
 
@@ -62,7 +63,7 @@ export function BudgetSummary({ totalBudget, totalSpent, daysRemaining }: Budget
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
            <div className="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Remaining Balance</p>
+              <p className={`${typography.cardMeta} mb-2`}>Remaining Balance</p>
               <p className="text-2xl font-black tracking-tight tabular-nums text-emerald-500">{formatRupiah(remaining)}</p>
               <div className="flex items-center gap-2 mt-4 text-[9px] font-black text-slate-500 uppercase tracking-widest">
                  <Clock className="h-3 w-3" />
@@ -71,7 +72,7 @@ export function BudgetSummary({ totalBudget, totalSpent, daysRemaining }: Budget
            </div>
 
            <div className="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-colors">
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Safe Daily Spending</p>
+              <p className={`${typography.cardMeta} mb-2`}>Safe Daily Spending</p>
               <p className="text-2xl font-black tracking-tight tabular-nums text-blue-400">{formatRupiah(dailySafeSpend)}</p>
               <div className="flex items-center gap-2 mt-4 text-[9px] font-black text-emerald-500 uppercase tracking-widest">
                  <TrendingDown className="h-3 w-3" />

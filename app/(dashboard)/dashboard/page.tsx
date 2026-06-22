@@ -12,6 +12,7 @@ import { QuickActions } from '@/components/dashboard/quick-actions'
 import { ActivityFeed } from '@/components/dashboard/activity-feed'
 import { TransactionModal } from '@/components/transactions/transaction-modal'
 import { formatRupiah } from '@/lib/utils'
+import { typography } from '@/lib/design-tokens'
 
 export default function DashboardPage() {
   const { user } = useAuth()
@@ -34,10 +35,10 @@ export default function DashboardPage() {
       {/* BARIS 1: HEADER DASHBOARD */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
         <div>
-          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-none">
+          <h1 className={typography.pageTitle}>
             Welcome back, {user?.fullName?.split(' ')[0] || 'John'}! 👋
           </h1>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-2 font-medium">
+          <p className={typography.pageSubtitle}>
             Here&apos;s your financial overview for today
           </p>
         </div>

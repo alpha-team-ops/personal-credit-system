@@ -6,6 +6,7 @@ import { ActivityLog } from '@/components/bot/activity-log'
 import { Settings, Activity, ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
+import { typography } from '@/lib/design-tokens'
 
 export default function BotCollectorPage() {
   const mockLogEntries = [
@@ -31,10 +32,10 @@ export default function BotCollectorPage() {
       {/* Page Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tighter uppercase">
+          <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100`}>
             Bot Collector
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-2 font-bold text-sm uppercase tracking-wider">
+          <p className={typography.pageSubtitle}>
             Automated payment reminders and collection management
           </p>
         </div>

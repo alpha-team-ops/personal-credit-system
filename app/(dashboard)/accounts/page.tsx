@@ -9,6 +9,7 @@ import { useToast } from '@/lib/toast-context'
 import { Plus, Wallet, Clock, TrendingUp } from 'lucide-react'
 import { cn, formatRupiah } from '@/lib/utils'
 import { AreaChart, Area, ResponsiveContainer } from 'recharts'
+import { typography } from '@/lib/design-tokens'
 
 interface Account {
   id: string;
@@ -103,8 +104,8 @@ export default function AccountsPage() {
       <div className="flex flex-col gap-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tight leading-none uppercase">Accounts</h1>
-            <p className="text-slate-500 dark:text-slate-400 mt-2 font-bold text-sm uppercase tracking-wider">Manage your bank, e-wallet, and cash accounts</p>
+            <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100 leading-none`}>Accounts</h1>
+            <p className={typography.pageSubtitle}>Manage your bank, e-wallet, and cash accounts</p>
           </div>
           <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 border border-slate-200 dark:border-slate-700">
             <Clock className="h-4 w-4" />
@@ -171,7 +172,7 @@ export default function AccountsPage() {
 
       {/* BARIS 2: ACCOUNT CARDS (Responsive Grid) */}
       <div className="space-y-6">
-        <h2 className="text-[10px] font-black text-slate-500 uppercase tracking-widest">My Accounts</h2>
+        <h2 className={typography.cardSubtitle}>My Accounts</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
           {accounts.map((account) => (
             <div key={account.id}>

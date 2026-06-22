@@ -15,7 +15,7 @@ import {
 } from 'recharts'
 import { PieChart as PieChartIcon, TrendingUp, TrendingDown, ArrowUpRight } from 'lucide-react'
 
-const PIE_COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#6366f1']
+const pieColors = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6', '#6366f1']
 
 interface SpendingDistributionProps {
   categoryData: { name: string, value: number }[]
@@ -72,7 +72,7 @@ export function SpendingDistribution({ categoryData, monthlyData, comparison }: 
                   dataKey="value"
                 >
                   {categoryData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={PIE_COLORS[index % PIE_COLORS.length]} />
+                    <Cell key={`cell-${index}`} fill={pieColors[index % pieColors.length]} />
                   ))}
                 </Pie>
                 <Tooltip 
@@ -86,7 +86,7 @@ export function SpendingDistribution({ categoryData, monthlyData, comparison }: 
             {categoryData.slice(0, 5).map((cat, idx) => (
               <div key={idx} className="flex items-center justify-between p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
                 <div className="flex items-center gap-3">
-                  <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: PIE_COLORS[idx % PIE_COLORS.length] }} />
+                  <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: pieColors[idx % pieColors.length] }} />
                   <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">{cat.name}</span>
                 </div>
                 <span className="text-xs font-black text-slate-900 dark:text-slate-100">{formatRupiah(cat.value)}</span>

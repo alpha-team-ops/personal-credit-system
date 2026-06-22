@@ -3,7 +3,7 @@
 import { TrendingUp, TrendingDown, ArrowUp, ArrowDown } from 'lucide-react'
 import { cn, formatRupiah } from '@/lib/utils'
 import { Area, AreaChart, ResponsiveContainer, YAxis } from 'recharts'
-import { TYPOGRAPHY, COLORS, ICON_SIZES, getCardClasses } from '@/lib/design-tokens'
+import { typography, colors, iconSizes, getCardClasses } from '@/lib/design-tokens'
 
 interface NetWorthCardProps {
   totalAssets: number
@@ -29,16 +29,16 @@ export function NetWorthCard({ totalAssets, totalDebt, data = mockData }: NetWor
     <div
       className={cn(
         getCardClasses('dark'),
-        'p-5 sm:p-6 transition-all duration-300 overflow-hidden relative flex flex-col h-full',
-        'hover:shadow-lg group'
+        'p-5 sm:p-6 transition-all duration-500 overflow-hidden relative flex flex-col h-full group',
+        trend === 'positive' ? 'glow-emerald-hover' : 'glow-red-hover'
       )}
     >
       <div className="flex flex-col gap-1 mb-4">
-        <p className={TYPOGRAPHY.label}>
+        <p className={typography.label}>
           Net Worth
         </p>
         <h3 className={cn(
-          TYPOGRAPHY.h3,
+          typography.h3,
           'tabular-nums tracking-tight leading-none transition-colors duration-300',
           trend === 'positive' ? 'text-emerald-500' : 'text-red-500'
         )}>
@@ -48,7 +48,7 @@ export function NetWorthCard({ totalAssets, totalDebt, data = mockData }: NetWor
 
       <div className="absolute top-6 right-6">
         <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 text-[10px] font-bold">
-          <TrendingUp className={`${ICON_SIZES.xs}`} />
+          <TrendingUp className={`${iconSizes.xs}`} />
           <span className="whitespace-nowrap">+Rp 2.5M</span>
         </div>
       </div>
@@ -57,7 +57,7 @@ export function NetWorthCard({ totalAssets, totalDebt, data = mockData }: NetWor
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-1.5 text-emerald-500">
             <ArrowUp className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            <span className={TYPOGRAPHY.labelSmall}>Assets</span>
+            <span className={typography.labelSmall}>Assets</span>
           </div>
           <p className="text-xs sm:text-sm font-black truncate text-emerald-500">
             {formatRupiah(totalAssets)}
@@ -66,7 +66,7 @@ export function NetWorthCard({ totalAssets, totalDebt, data = mockData }: NetWor
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-1.5 text-red-500">
             <ArrowDown className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            <span className={TYPOGRAPHY.labelSmall}>Debt</span>
+            <span className={typography.labelSmall}>Debt</span>
           </div>
           <p className="text-xs sm:text-sm font-black truncate text-red-500">
             {formatRupiah(totalDebt)}
@@ -100,7 +100,7 @@ export function NetWorthCard({ totalAssets, totalDebt, data = mockData }: NetWor
 
       <p className={cn(
         "absolute bottom-2 right-4 text-[8px] sm:text-[9px] font-medium",
-        COLORS.textMuted
+        colors.textMuted
       )}>
         from last month
       </p>

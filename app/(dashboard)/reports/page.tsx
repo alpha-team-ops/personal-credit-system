@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useToast } from '@/lib/toast-context'
+import { typography } from '@/lib/design-tokens'
 
 const MOCK_HISTORY = [
   {
@@ -97,8 +98,8 @@ export default function ReportsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tighter uppercase">Reports</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-2 font-bold text-sm uppercase tracking-wider">Generate formal financial statements and tax summaries</p>
+          <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100`}>Reports</h1>
+          <p className={typography.pageSubtitle}>Generate formal financial statements and tax summaries</p>
         </div>
 
         {/* Quick Stats */}

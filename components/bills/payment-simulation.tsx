@@ -6,6 +6,7 @@ import { Slider } from '@/components/ui/slider'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { TrendingDown, Info, ArrowRight, Zap } from 'lucide-react'
+import { typography } from '@/lib/design-tokens'
 
 interface PaymentSimulationProps {
   totalBill: number
@@ -42,8 +43,8 @@ export function PaymentSimulation({ totalBill, interestRate }: PaymentSimulation
           <Zap className="h-5 w-5" />
         </div>
         <div>
-          <h3 className="text-lg font-black text-slate-900 dark:text-slate-100 uppercase tracking-tight">Payment Simulation</h3>
-          <p className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest">See how partial payments affect your next bill</p>
+          <h3 className={typography.cardTitle}>Payment Simulation</h3>
+          <p className={typography.cardSubtitle}>See how partial payments affect your next bill</p>
         </div>
       </div>
 

@@ -7,6 +7,7 @@ import { InstallmentHistory } from '@/components/installments/installment-histor
 import { InstallmentCalculatorModal } from '@/components/installments/installment-calculator-modal'
 import { ConvertTransactionModal } from '@/components/installments/convert-transaction-modal'
 import { cn, formatRupiah } from '@/lib/utils'
+import { typography } from '@/lib/design-tokens'
 import { 
   Plus, 
   CreditCard, 
@@ -111,8 +112,8 @@ export default function InstallmentsPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tighter uppercase">Installments</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-2 font-bold text-sm uppercase tracking-wider">Control your credit plans & amortization</p>
+          <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100`}>Installments</h1>
+          <p className={typography.pageSubtitle}>Control your credit plans & amortization</p>
         </div>
         <div className="flex items-center gap-3">
            <Button 
@@ -228,7 +229,7 @@ export default function InstallmentsPage() {
           {/* Active Plans Section */}
           <div className="space-y-8">
              <div className="flex items-center justify-between">
-                <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Active Plans Overview</h2>
+                <h2 className={typography.sectionTitle}>Active Plans Overview</h2>
                 <div className="h-px flex-1 mx-6 bg-gradient-to-r from-slate-200 dark:from-slate-800 to-transparent" />
              </div>
              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -253,7 +254,7 @@ export default function InstallmentsPage() {
               onClick={() => setHistoryOpen(!historyOpen)}
               className="flex items-center gap-4 w-full group"
             >
-              <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Completed Installments</h2>
+              <h2 className={typography.sectionTitle}>Completed Installments</h2>
               <div className="h-px flex-1 bg-gradient-to-r from-slate-200 dark:from-slate-800 to-transparent" />
               {historyOpen ? <ChevronUp className="h-4 w-4 text-slate-400" /> : <ChevronDown className="h-4 w-4 text-slate-400" />}
             </button>
@@ -269,7 +270,7 @@ export default function InstallmentsPage() {
         {/* Right Column: Schedule */}
         <div className="space-y-8">
           <div className="flex items-center justify-between">
-            <h2 className="text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Payment Timeline</h2>
+            <h2 className={typography.sectionTitle}>Payment Timeline</h2>
             <div className="h-px flex-1 ml-6 bg-gradient-to-r from-slate-200 dark:from-slate-800 to-transparent" />
           </div>
           <PaymentSchedule 

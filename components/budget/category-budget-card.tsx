@@ -13,7 +13,7 @@ import {
   ChevronRight
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { TYPOGRAPHY, COLORS, ICON_SIZES, getCardClasses } from '@/lib/design-tokens'
+import { typography, colors, iconSizes, getCardClasses } from '@/lib/design-tokens'
 
 interface CategoryBudgetCardProps {
   category: string
@@ -43,16 +43,16 @@ export function CategoryBudgetCard({ category, limit, spent, icon: Icon }: Categ
               isWarning ? "bg-amber-500/10 text-amber-500" : 
               "bg-slate-100 dark:bg-slate-800 text-slate-500 group-hover:text-blue-500"
             )}>
-              <Icon className={`${ICON_SIZES.lg}`} />
+              <Icon className={`${iconSizes.lg}`} />
             </div>
             <div>
-              <h3 className={`${TYPOGRAPHY.h5} uppercase`}>{category}</h3>
-              <p className={`${TYPOGRAPHY.label} ${COLORS.textTertiary}`}>Monthly Limit: {formatRupiah(limit)}</p>
+              <h3 className={`${typography.h5} uppercase`}>{category}</h3>
+              <p className={`${typography.label} ${colors.textTertiary}`}>Monthly Limit: {formatRupiah(limit)}</p>
             </div>
           </div>
           {isHighUsage && (
             <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-red-500/10 text-red-500 border border-red-500/20 animate-pulse">
-              <AlertTriangle className={`${ICON_SIZES.xs}`} />
+              <AlertTriangle className={`${iconSizes.xs}`} />
               <span className="text-[8px] font-black uppercase tracking-widest">CRITICAL</span>
             </div>
           )}
@@ -60,7 +60,7 @@ export function CategoryBudgetCard({ category, limit, spent, icon: Icon }: Categ
 
         <div className="space-y-4 mb-8">
           <div className="flex items-end justify-between">
-            <p className={`${TYPOGRAPHY.h3} text-slate-900 dark:text-slate-100 tabular-nums`}>
+            <p className={`${typography.h3} text-slate-900 dark:text-slate-100 tabular-nums`}>
               {formatRupiah(spent)}
             </p>
             <p className={cn(
@@ -83,14 +83,14 @@ export function CategoryBudgetCard({ category, limit, spent, icon: Icon }: Categ
 
         <div className="mt-auto pt-6 border-t border-slate-50 dark:border-slate-800/50 flex items-center justify-between">
           <div>
-            <p className={`${TYPOGRAPHY.labelSmall} ${COLORS.textMuted}`}>Remaining</p>
+            <p className={`${typography.labelSmall} ${colors.textMuted}`}>Remaining</p>
             <p className={cn(
               "text-sm font-black tabular-nums",
-              isHighUsage ? "text-red-500" : COLORS.textPrimary
+              isHighUsage ? "text-red-500" : colors.textPrimary
             )}>{formatRupiah(remaining)}</p>
           </div>
           <Button variant="ghost" size="icon" className="h-10 w-10 rounded-xl bg-slate-50 dark:bg-slate-800/50 text-slate-400 hover:text-blue-500">
-             <ChevronRight className={`${ICON_SIZES.md}`} />
+             <ChevronRight className={`${iconSizes.md}`} />
           </Button>
         </div>
       </div>

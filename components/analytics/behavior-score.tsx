@@ -3,12 +3,7 @@
 import { cn } from '@/lib/utils'
 import { 
   ShieldCheck, 
-  TrendingUp, 
-  CheckCircle2, 
-  AlertCircle, 
-  Clock,
   Zap,
-  Star
 } from 'lucide-react'
 import {
   PieChart,

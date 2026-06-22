@@ -4,7 +4,7 @@
  * Supports both light and dark mode automatically
  */
 
-export const TYPOGRAPHY = {
+export const typography = {
   // Headings
   h1: 'text-4xl font-black tracking-tight',
   h2: 'text-3xl font-black tracking-tight',
@@ -22,9 +22,22 @@ export const TYPOGRAPHY = {
   labelSmall: 'text-[9px] font-black uppercase tracking-widest',
   caption: 'text-[10px] font-semibold',
   captionSmall: 'text-[9px] font-semibold',
+
+  // Page-level hierarchy
+  pageTitle: 'text-3xl md:text-4xl font-extrabold tracking-tight leading-[1.1] text-slate-900 dark:text-slate-100',
+  pageSubtitle: 'mt-2 text-lg font-medium leading-relaxed text-slate-600 dark:text-slate-300',
+  sectionTitle: 'text-[11px] font-black uppercase tracking-[0.2em] text-slate-400',
+  cardTitle: 'text-lg font-black uppercase tracking-tight text-slate-900 dark:text-slate-100',
+  cardSubtitle: 'text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400',
+  bodyPrimary: 'text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-300',
+  bodySecondary: 'text-[11px] font-medium leading-relaxed text-slate-500 dark:text-slate-400',
+  cardBody: 'text-sm font-medium leading-relaxed text-slate-600 dark:text-slate-300',
+  cardMeta: 'text-[10px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400',
+  cardCaption: 'text-[9px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500',
 } as const;
 
-export const COLORS = {
+// Backward compatibility while migrating to camelCase naming.
+export const colors = {
   // Text - uses semantic foreground colors from theme
   textPrimary: 'text-slate-900 dark:text-slate-100',
   textSecondary: 'text-slate-700 dark:text-slate-300',
@@ -50,7 +63,7 @@ export const COLORS = {
   defaultIcon: 'text-slate-500',
 } as const;
 
-export const ICON_SIZES = {
+export const iconSizes = {
   xs: 'h-3 w-3',
   sm: 'h-4 w-4',
   md: 'h-5 w-5',
@@ -59,7 +72,7 @@ export const ICON_SIZES = {
   '2xl': 'h-8 w-8',
 } as const;
 
-export const SPACING = {
+export const spacing = {
   xs: '2px',
   sm: '4px',
   base: '8px',
@@ -70,21 +83,21 @@ export const SPACING = {
   '3xl': '48px',
 } as const;
 
-export const CARD_STYLES = {
+export const cardStyles = {
   // Base card styling - use these as defaults
-  base: 'rounded-2xl border transition-all duration-300',
-  backgroundLight: 'bg-white dark:bg-slate-900/40',
-  borderLight: 'border-slate-200 dark:border-slate-700',
-  backgroundDark: 'bg-slate-50 dark:bg-slate-900/70',
-  borderDark: 'border-slate-300 dark:border-slate-600',
+  base: 'rounded-3xl border transition-all duration-500 ease-out',
+  backgroundLight: 'bg-white/80 dark:bg-slate-900/45 backdrop-blur-xl',
+  borderLight: 'border-slate-200/80 dark:border-white/5',
+  backgroundDark: 'bg-slate-50/60 dark:bg-slate-900/60 backdrop-blur-xl',
+  borderDark: 'border-slate-200/50 dark:border-white/5',
 
   // Interactive states
   interactive:
-    'cursor-pointer hover:shadow-lg hover:shadow-slate-900/10 dark:hover:shadow-slate-900/50 group transition-all',
-  hover: 'hover:border-slate-300 dark:hover:border-slate-600',
+    'cursor-pointer hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)] dark:hover:bg-slate-900/60 hover:-translate-y-1 hover:border-slate-300/80 dark:hover:border-white/10 group transition-all duration-500 ease-out',
+  hover: 'hover:border-slate-300/80 dark:hover:border-white/10',
 } as const;
 
-export const BADGE_STYLES = {
+export const badgeStyles = {
   base: 'inline-flex px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border',
   success: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
   error: 'bg-red-500/10 text-red-500 border-red-500/20',
@@ -93,7 +106,7 @@ export const BADGE_STYLES = {
   secondary: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
 } as const;
 
-export const BUTTON_SIZES = {
+export const buttonSizes = {
   xs: 'h-7 w-7',
   sm: 'h-9 w-9',
   md: 'h-10 w-10',
@@ -104,7 +117,7 @@ export const BUTTON_SIZES = {
  * Color scheme mapping for different semantic purposes
  * Automatically adapts to light/dark mode
  */
-export const COLOR_SCHEMES = {
+export const colorSchemas = {
   primary: {
     light: 'bg-blue-500',
     dark: 'bg-blue-400',
@@ -153,10 +166,10 @@ export const COLOR_SCHEMES = {
  * Helper function to create consistent card styling
  */
 export function getCardClasses(variant: 'light' | 'dark' = 'light'): string {
-  const base = CARD_STYLES.base;
+  const base = cardStyles.base;
   const background =
-    variant === 'light' ? CARD_STYLES.backgroundLight : CARD_STYLES.backgroundDark;
-  const border = variant === 'light' ? CARD_STYLES.borderLight : CARD_STYLES.borderDark;
+    variant === 'light' ? cardStyles.backgroundLight : cardStyles.backgroundDark;
+  const border = variant === 'light' ? cardStyles.borderLight : cardStyles.borderDark;
   return `${base} ${background} ${border}`;
 }
 
@@ -166,7 +179,7 @@ export function getCardClasses(variant: 'light' | 'dark' = 'light'): string {
 export function getBadgeClasses(
   variant: 'success' | 'error' | 'warning' | 'info' | 'secondary' = 'secondary'
 ): string {
-  return `${BADGE_STYLES.base} ${BADGE_STYLES[variant]}`;
+  return `${badgeStyles.base} ${badgeStyles[variant]}`;
 }
 
 /**
@@ -175,15 +188,15 @@ export function getBadgeClasses(
 export function getTextColor(level: 'primary' | 'secondary' | 'tertiary' | 'muted' = 'primary'): string {
   switch (level) {
     case 'primary':
-      return COLORS.textPrimary;
+      return colors.textPrimary;
     case 'secondary':
-      return COLORS.textSecondary;
+      return colors.textSecondary;
     case 'tertiary':
-      return COLORS.textTertiary;
+      return colors.textTertiary;
     case 'muted':
-      return COLORS.textMuted;
+      return colors.textMuted;
     default:
-      return COLORS.textPrimary;
+      return colors.textPrimary;
   }
 }
 
@@ -193,15 +206,15 @@ export function getTextColor(level: 'primary' | 'secondary' | 'tertiary' | 'mute
 export function getAccountTypeIconColor(type: string): string {
   switch (type) {
     case 'bank':
-      return COLORS.bankIcon;
+      return colors.bankIcon;
     case 'ewallet':
-      return COLORS.ewalletIcon;
+      return colors.ewalletIcon;
     case 'cash':
-      return COLORS.cashIcon;
+      return colors.cashIcon;
     case 'virtual':
-      return COLORS.virtualIcon;
+      return colors.virtualIcon;
     default:
-      return COLORS.defaultIcon;
+      return colors.defaultIcon;
   }
 }
 
@@ -226,3 +239,9 @@ export function getStatusBadgeClasses(status: string): {
 
   return statusMap[status] || { container: 'bg-slate-500/10', text: 'text-slate-500' };
 }
+
+// Backward compatibility exports
+export const COLORS = colors;
+export const ICON_SIZES = iconSizes;
+export const COLOR_SCHEMES = colorSchemas;
+

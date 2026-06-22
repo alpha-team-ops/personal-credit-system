@@ -30,9 +30,15 @@ export default function AuthLayout({
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex flex-col items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        {children}
+    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-900 via-zinc-950 to-black flex flex-col items-center justify-center p-4 relative overflow-hidden">
+      {/* Background glowing blobs */}
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-[120px] pointer-events-none animate-float" />
+      <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-indigo-500/5 rounded-full blur-[120px] pointer-events-none" style={{ animation: 'float 6s ease-in-out infinite', animationDelay: '2s' }} />
+
+      <div className="w-full max-w-md relative z-10">
+        <div className="glass-panel rounded-3xl p-8 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 transition-all duration-500 hover:border-emerald-500/10">
+          {children}
+        </div>
       </div>
     </div>
   );

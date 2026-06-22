@@ -5,6 +5,7 @@ import { CreditLimitBar } from '@/components/transactions/credit-limit-bar'
 import { TransactionFilters } from '@/components/transactions/transaction-filters'
 import { TransactionLedger } from '@/components/transactions/transaction-ledger'
 import { cn } from '@/lib/utils'
+import { typography } from '@/lib/design-tokens'
 
 interface Transaction {
   id: string;
@@ -157,8 +158,8 @@ export default function TransactionsPage() {
     <div className="space-y-10 pb-10">
       {/* Page Header */}
       <div>
-        <h1 className="text-3xl font-black text-slate-900 dark:text-slate-100 tracking-tight">Transactions</h1>
-        <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">View and manage all your credit transactions</p>
+        <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100`}>Transactions</h1>
+        <p className={typography.pageSubtitle}>View and manage all your credit transactions</p>
       </div>
 
       {/* Credit Limit Bar */}

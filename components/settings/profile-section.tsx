@@ -20,7 +20,7 @@ export function ProfileSection() {
   return (
     <div className="space-y-10">
       {/* Avatar & Credit Score */}
-      <div className="flex flex-col md:flex-row gap-8">
+      <div className="flex">
         <div className="flex flex-col items-center gap-4">
           <div className="relative group">
             <div className="h-28 w-28 rounded-3xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-2xl shadow-blue-500/20">
@@ -49,11 +49,11 @@ export function ProfileSection() {
                 </span>
               </div>
             </div>
-            <div className="mt-4 h-2 bg-slate-700 rounded-full overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-red-500 via-amber-500 to-emerald-500 rounded-full" style={{ width: '100%' }} />
-              <div className="relative -mt-2 h-4 flex items-center" style={{ paddingLeft: `${((creditScore - 300) / 550) * 100}%` }}>
-                <div className="h-4 w-1 bg-white rounded-full shadow-lg" />
+            <div className="mt-4 relative">
+              <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
+                <div className="h-full bg-gradient-to-r from-red-500 via-amber-500 to-emerald-500 rounded-full" style={{ width: `${((creditScore - 300) / 550) * 100}%` }} />
               </div>
+              <div className="absolute top-1/2 -translate-y-1/2 h-4 w-1 bg-white rounded-full shadow-lg" style={{ left: `${((creditScore - 300) / 550) * 100}%`, transform: 'translate(-50%, -50%)' }} />
             </div>
             <div className="flex justify-between mt-1">
               <span className="text-[8px] font-bold text-slate-500">300</span>

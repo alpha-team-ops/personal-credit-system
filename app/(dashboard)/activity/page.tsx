@@ -35,6 +35,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuCheckboxItem,
 } from '@/components/ui/dropdown-menu'
+import { typography } from '@/lib/design-tokens'
 
 // ── Types ──────────────────────────────────────────────────────
 type ActivityType = 'TRANSACTION' | 'PAYMENT' | 'BOT' | 'SYSTEM' | 'LOGIN'
@@ -162,8 +163,8 @@ export default function ActivityPage() {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h1 className="text-4xl font-black text-slate-900 dark:text-slate-100 tracking-tighter uppercase">Activity Log</h1>
-          <p className="text-slate-500 dark:text-slate-400 mt-2 font-bold text-sm uppercase tracking-wider">Complete audit trail — all actions, all accounts</p>
+          <h1 className={`${typography.pageTitle} text-slate-900 dark:text-slate-100`}>Activity Log</h1>
+          <p className={typography.pageSubtitle}>Complete audit trail — all actions, all accounts</p>
         </div>
         <Button variant="outline" className="h-12 rounded-xl border-slate-200 dark:border-slate-700 font-black text-[10px] uppercase tracking-widest px-6 self-start md:self-auto">
           <Download className="h-4 w-4 mr-2" />
@@ -294,7 +295,7 @@ export default function ActivityPage() {
                 <div className="h-8 w-8 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
                   <Clock className="h-4 w-4 text-slate-500" />
                 </div>
-                <h2 className="text-[11px] font-black text-slate-900 dark:text-slate-100 uppercase tracking-[0.2em]">{dateLabel}</h2>
+                <h2 className={`${typography.sectionTitle} text-slate-900 dark:text-slate-100`}>{dateLabel}</h2>
                 <div className="h-px flex-1 bg-gradient-to-r from-slate-200 dark:from-slate-800 to-transparent" />
                 <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">{entries.length} events</span>
               </div>

@@ -2,7 +2,7 @@
 
 import { cn, formatRupiah } from '@/lib/utils'
 import { Building2, Smartphone, Banknote, Globe, CreditCard } from 'lucide-react'
-import { TYPOGRAPHY, COLORS, ICON_SIZES, getAccountTypeIconColor, getCardClasses } from '@/lib/design-tokens'
+import { typography, colors, iconSizes, getAccountTypeIconColor, getCardClasses } from '@/lib/design-tokens'
 
 interface AccountCardProps {
   id: string;
@@ -29,15 +29,15 @@ export function AccountCard({
     const iconColor = getAccountTypeIconColor(type)
     switch (type) {
       case 'bank':
-        return <Building2 className={`${ICON_SIZES.lg} ${iconColor}`} />
+        return <Building2 className={`${iconSizes.lg} ${iconColor}`} />
       case 'ewallet':
-        return <Smartphone className={`${ICON_SIZES.lg} ${iconColor}`} />
+        return <Smartphone className={`${iconSizes.lg} ${iconColor}`} />
       case 'cash':
-        return <Banknote className={`${ICON_SIZES.lg} ${iconColor}`} />
+        return <Banknote className={`${iconSizes.lg} ${iconColor}`} />
       case 'virtual':
-        return <Globe className={`${ICON_SIZES.lg} ${iconColor}`} />
+        return <Globe className={`${iconSizes.lg} ${iconColor}`} />
       default:
-        return <CreditCard className={`${ICON_SIZES.lg} ${iconColor}`} />
+        return <CreditCard className={`${iconSizes.lg} ${iconColor}`} />
     }
   }
 
@@ -85,8 +85,8 @@ export function AccountCard({
       )}>
       <div className="flex items-start justify-between mb-4">
         <div className="flex flex-col">
-          <p className={TYPOGRAPHY.label}>{style.label}</p>
-          <h3 className={TYPOGRAPHY.h4}>{name}</h3>
+          <p className={typography.label}>{style.label}</p>
+          <h3 className={typography.h4}>{name}</h3>
         </div>
         <div className={cn(style.bg, style.border, "p-2 rounded-lg border")}>
           {getIcon(type)}
@@ -95,13 +95,13 @@ export function AccountCard({
 
       <div className="space-y-3 mb-4">
         <div>
-          <p className={TYPOGRAPHY.labelSmall}>Account Balance</p>
+          <p className={typography.labelSmall}>Account Balance</p>
           <p className="text-xl font-black text-emerald-500 tabular-nums">{formatRupiah(balance)}</p>
         </div>
         <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
           <div className="flex justify-between items-center">
-            <span className={TYPOGRAPHY.caption}>•••• {accountNumber}</span>
-            <span className={COLORS.textMuted}>{updatedAt}</span>
+            <span className={typography.caption}>•••• {accountNumber}</span>
+            <span className={colors.textMuted}>{updatedAt}</span>
           </div>
         </div>
       </div>

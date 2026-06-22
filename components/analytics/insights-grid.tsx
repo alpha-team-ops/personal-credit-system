@@ -1,14 +1,12 @@
 'use client'
 
 import { cn, formatRupiah } from '@/lib/utils'
-import { 
-  ShoppingBag, 
+import {  
   Target, 
   TrendingUp, 
   ArrowRight,
   Sparkles,
   Store,
-  MapPin,
   CalendarDays
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'

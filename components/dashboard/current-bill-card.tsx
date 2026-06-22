@@ -5,7 +5,7 @@ import { cn, formatRupiah, formatDate, daysBetween } from '@/lib/utils'
 import { AlertTriangle, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import { Progress } from '@/components/ui/progress'
-import { TYPOGRAPHY, COLORS, ICON_SIZES, getCardClasses } from '@/lib/design-tokens'
+import { typography, colors, iconSizes, getCardClasses } from '@/lib/design-tokens'
 
 interface CurrentBillCardProps {
   billId?: string;
@@ -51,26 +51,26 @@ export function CurrentBillCard({
 
       <div className="flex items-start justify-between mb-4">
         <div>
-          <p className={TYPOGRAPHY.label}>
+          <p className={typography.label}>
             Current Bill
           </p>
-          <h3 className={cn(TYPOGRAPHY.h3, "tabular-nums tracking-tight")}>
+          <h3 className={cn(typography.h3, "tabular-nums tracking-tight")}>
             {formatRupiah(totalAmount)}
           </h3>
         </div>
         {isOverdue && (
-          <AlertTriangle className={`${ICON_SIZES.md} text-red-500`} />
+          <AlertTriangle className={`${iconSizes.md} text-red-500`} />
         )}
       </div>
 
       <div className="space-y-2 mb-6">
         <div className="flex justify-between text-[11px] font-bold uppercase tracking-wide">
-          <span className={COLORS.textTertiary}>Principal</span>
-          <span className={`${COLORS.textPrimary} font-black`}>{formatRupiah(principal)}</span>
+          <span className={colors.textTertiary}>Principal</span>
+          <span className={`${colors.textPrimary} font-black`}>{formatRupiah(principal)}</span>
         </div>
         <div className="flex justify-between text-[11px] font-bold uppercase tracking-wide">
-          <span className={COLORS.textTertiary}>Interest</span>
-          <span className={`${COLORS.textPrimary} font-black`}>{formatRupiah(interest)}</span>
+          <span className={colors.textTertiary}>Interest</span>
+          <span className={`${colors.textPrimary} font-black`}>{formatRupiah(interest)}</span>
         </div>
         {isOverdue && (
           <div className="flex justify-between text-[11px] font-bold text-red-500 uppercase">
@@ -96,8 +96,8 @@ export function CurrentBillCard({
 
         <div className="space-y-1.5">
           <div className="flex justify-between text-[10px] font-bold">
-            <span className={COLORS.textTertiary}>PAYMENT PROGRESS</span>
-            <span className={COLORS.textSecondary}>
+            <span className={colors.textTertiary}>PAYMENT PROGRESS</span>
+            <span className={colors.textSecondary}>
               {formatRupiah(paidAmount)} / {formatRupiah(totalAmount)} ({paymentProgress.toFixed(0)}%)
             </span>
           </div>
@@ -121,7 +121,7 @@ export function CurrentBillCard({
           className="w-full border-slate-200 dark:border-slate-700 text-slate-500 text-[10px] uppercase font-bold"
         >
           <Link href={`/bills/${billId}`} className="flex items-center justify-center gap-1">
-            View Details <ChevronRight className={ICON_SIZES.xs} />
+            View Details <ChevronRight className={iconSizes.xs} />
           </Link>
         </Button>
       </div>

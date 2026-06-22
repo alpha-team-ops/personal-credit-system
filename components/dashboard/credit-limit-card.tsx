@@ -3,7 +3,7 @@
 import { Progress } from '@/components/ui/progress'
 import { cn, formatRupiah } from '@/lib/utils'
 import { CreditCard } from 'lucide-react'
-import { TYPOGRAPHY, COLORS, ICON_SIZES, getCardClasses } from '@/lib/design-tokens'
+import { typography, colors, iconSizes, getCardClasses } from '@/lib/design-tokens'
 
 interface CreditLimitCardProps {
   totalLimit?: number;
@@ -19,44 +19,50 @@ export function CreditLimitCard({
   const isHighUsage = percentageUsed > 70
 
   return (
-    <div className={`${getCardClasses('light')} p-6 h-full relative`}>
+    <div className={cn(
+      getCardClasses('light'),
+      "p-6 h-full relative group transition-all duration-500",
+      isHighUsage ? "glow-red-hover" : "glow-indigo-hover"
+    )}>
       <div className="flex items-start justify-between mb-6">
         <div>
-          <p className={TYPOGRAPHY.label}>
+          <p className={typography.label}>
             Credit Limit
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 mt-1">
             <span className={cn(
               "text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-widest border",
               isHighUsage
-                ? COLORS.errorBg
-                : COLORS.successBg
+                ? colors.errorBg
+                : colors.successBg
             )}>
               {isHighUsage ? 'High usage' : 'Low usage'}
             </span>
           </div>
         </div>
-        <CreditCard className={`${ICON_SIZES.md} ${COLORS.info}`} />
+        <div className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-500 group-hover:scale-110 transition-all duration-300">
+          <CreditCard className={`${iconSizes.md}`} />
+        </div>
       </div>
 
       <div className="space-y-4">
         <Progress
           value={percentageUsed}
-          className="h-8 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden"
+          className="h-3.5 bg-slate-100 dark:bg-slate-850/80 rounded-full overflow-hidden"
           indicatorClassName={cn(
-            "transition-all duration-1000 ease-out",
-            isHighUsage ? "bg-red-500" : "bg-emerald-500"
+            "transition-all duration-1000 ease-out rounded-full",
+            isHighUsage ? "bg-gradient-to-r from-red-500 to-orange-400" : "bg-gradient-to-r from-emerald-500 to-teal-400"
           )}
         />
         
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between pt-1">
           <div className="flex flex-col">
-            <span className={TYPOGRAPHY.labelSmall}>Available</span>
-            <span className="text-sm font-black text-emerald-500">{formatRupiah(available)}</span>
+            <span className={typography.labelSmall}>Available</span>
+            <span className="text-sm font-black text-emerald-500 tracking-tight">{formatRupiah(available)}</span>
           </div>
           <div className="flex flex-col text-right">
-            <span className={TYPOGRAPHY.labelSmall}>Used: {percentageUsed.toFixed(0)}%</span>
-            <span className={COLORS.textPrimary}>{formatRupiah(usedAmount)}</span>
+            <span className={typography.labelSmall}>Used: {percentageUsed.toFixed(0)}%</span>
+            <span className={cn(colors.textPrimary, "text-sm font-black tracking-tight")}>{formatRupiah(usedAmount)}</span>
           </div>
         </div>
       </div>

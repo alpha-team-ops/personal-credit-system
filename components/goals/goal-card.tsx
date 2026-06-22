@@ -10,7 +10,7 @@ import {
   Settings
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { TYPOGRAPHY, COLORS, ICON_SIZES, getCardClasses, COLOR_SCHEMES } from '@/lib/design-tokens'
+import { typography, COLORS, ICON_SIZES, getCardClasses, COLOR_SCHEMES } from '@/lib/design-tokens'
 
 interface GoalCardProps {
   id: string
@@ -59,8 +59,8 @@ export function GoalCard({
               <Icon className={`${ICON_SIZES.xl}`} />
             </div>
             <div>
-              <h3 className={TYPOGRAPHY.h4}>{name}</h3>
-              <p className={`${TYPOGRAPHY.labelSmall} ${COLORS.textTertiary}`}>
+              <h3 className={typography.h4}>{name}</h3>
+              <p className={`${typography.labelSmall} ${COLORS.textTertiary}`}>
                 Target: {formatRupiah(targetAmount)}
               </p>
             </div>

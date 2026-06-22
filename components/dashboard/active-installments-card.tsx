@@ -4,7 +4,7 @@ import { Progress } from '@/components/ui/progress'
 import { cn, formatRupiah, formatDate } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
-import { TYPOGRAPHY, COLORS, getCardClasses } from '@/lib/design-tokens'
+import { typography, colors, getCardClasses } from '@/lib/design-tokens'
 
 interface Installment {
   id: string;
@@ -44,7 +44,7 @@ export function ActiveInstallmentsCard({
       getCardClasses('light'),
       "p-5 sm:p-6 backdrop-blur-md h-full flex flex-col"
     )}>
-      <h3 className={`${TYPOGRAPHY.label} mb-6`}>
+      <h3 className={`${typography.label} mb-6`}>
         Active Installments
       </h3>
 
@@ -55,7 +55,7 @@ export function ActiveInstallmentsCard({
             return (
               <div key={inst.id} className="space-y-3">
                 <div className="flex items-center justify-between gap-4">
-                  <span className={`${TYPOGRAPHY.body} ${COLORS.textPrimary} truncate`}>
+                  <span className={`${typography.body} ${colors.textPrimary} truncate`}>
                     {inst.name}
                   </span>
                   <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 uppercase tracking-widest flex-shrink-0">
@@ -65,15 +65,15 @@ export function ActiveInstallmentsCard({
                 
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-[10px] font-bold">
-                    <span className={COLORS.textTertiary}>UPPERCASE {inst.currentMonth}/{inst.months} MONTHS</span>
-                    <span className={COLORS.textSecondary}>{progress.toFixed(0)}%</span>
+                    <span className={colors.textTertiary}>UPPERCASE {inst.currentMonth}/{inst.months} MONTHS</span>
+                    <span className={colors.textSecondary}>{progress.toFixed(0)}%</span>
                   </div>
                   <Progress value={progress} className="h-1.5 bg-slate-100 dark:bg-slate-800" />
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <span className={`${TYPOGRAPHY.captionSmall} ${COLORS.textTertiary}`}>Next Payment</span>
-                  <span className={`text-[10px] sm:text-[11px] font-bold ${COLORS.textSecondary}`}>
+                  <span className={`${typography.captionSmall} ${colors.textTertiary}`}>Next Payment</span>
+                  <span className={`text-[10px] sm:text-[11px] font-bold ${colors.textSecondary}`}>
                     {formatDate(inst.nextPaymentDate)} — {formatRupiah(inst.nextPaymentAmount)}
                   </span>
                 </div>

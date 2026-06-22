@@ -3,7 +3,7 @@
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { Zap, Activity, Clock, ShieldCheck } from 'lucide-react'
-import { TYPOGRAPHY, COLORS, ICON_SIZES, getCardClasses } from '@/lib/design-tokens'
+import { typography, colors, iconSizes, getCardClasses } from '@/lib/design-tokens'
 
 interface BotStatusCardProps {
   isActive?: boolean;
@@ -61,13 +61,13 @@ export function BotStatusCard({
               <Activity className={cn(`h-7 w-7 sm:h-10 sm:w-10`, isActive && "animate-pulse")} />
             </div>
             <div className="min-w-0">
-              <p className={`${TYPOGRAPHY.label} mb-2`}>System Operational Status</p>
+              <p className={`${typography.label} mb-2`}>System Operational Status</p>
               <div className="flex items-center gap-3">
                 <span className={cn(
                   "h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full flex-shrink-0",
                   isActive ? "bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.6)]" : "bg-slate-500"
                 )} />
-                <p className={`${TYPOGRAPHY.h2} leading-none truncate`}>
+                <p className={`${typography.h2} leading-none truncate`}>
                   {isActive ? 'Active & Live' : 'System Standby'}
                 </p>
               </div>
@@ -75,12 +75,12 @@ export function BotStatusCard({
           </div>
 
           <div className="flex flex-col items-start lg:items-end">
-            <p className={`${TYPOGRAPHY.label} mb-4`}>Current Escalation Matrix</p>
+            <p className={`${typography.label} mb-4`}>Current Escalation Matrix</p>
             <Badge className={cn(
               getModeStyles(currentMode),
               "text-sm sm:text-lg px-6 sm:px-8 py-2.5 sm:py-3 rounded-2xl font-black uppercase tracking-tight shadow-md"
             )}>
-              <Zap className={cn(ICON_SIZES.md, "mr-3")} />
+              <Zap className={cn(iconSizes.md, "mr-3")} />
               {currentMode} Mode
             </Badge>
           </div>
@@ -91,9 +91,9 @@ export function BotStatusCard({
           <div className="p-8 rounded-3xl bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 transition-all hover:border-emerald-500/30 hover:shadow-xl hover:shadow-emerald-500/5">
             <div className="flex items-center gap-4 mb-6">
               <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-500">
-                <Zap className={ICON_SIZES.md} />
+                <Zap className={iconSizes.md} />
               </div>
-              <p className={`${TYPOGRAPHY.label}`}>Reminders Sent</p>
+              <p className={`${typography.label}`}>Reminders Sent</p>
             </div>
             <p className="text-4xl sm:text-5xl font-black text-emerald-500 tabular-nums leading-none tracking-tighter break-words">{totalRemindersSent}</p>
           </div>
@@ -101,9 +101,9 @@ export function BotStatusCard({
           <div className="p-8 rounded-3xl bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 transition-all hover:border-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/5">
             <div className="flex items-center gap-4 mb-6">
               <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-500">
-                <Clock className={ICON_SIZES.md} />
+                <Clock className={iconSizes.md} />
               </div>
-              <p className={`${TYPOGRAPHY.label}`}>Pulse Status</p>
+              <p className={`${typography.label}`}>Pulse Status</p>
             </div>
             <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 leading-none break-words">{timeAgo()}</p>
           </div>
@@ -111,9 +111,9 @@ export function BotStatusCard({
           <div className="p-8 rounded-3xl bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 transition-all hover:border-blue-500/30 hover:shadow-xl hover:shadow-blue-500/5 sm:col-span-2 lg:col-span-1">
             <div className="flex items-center gap-4 mb-6">
               <div className="p-2 rounded-lg bg-blue-500/10 text-blue-500">
-                <ShieldCheck className={ICON_SIZES.md} />
+                <ShieldCheck className={iconSizes.md} />
               </div>
-              <p className={`${TYPOGRAPHY.label}`}>System Health</p>
+              <p className={`${typography.label}`}>System Health</p>
             </div>
             <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-slate-100 leading-none break-words">Nominal</p>
           </div>

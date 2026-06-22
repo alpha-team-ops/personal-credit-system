@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { AlertTriangle, Eye } from 'lucide-react'
 import Link from 'next/link'
-import { TYPOGRAPHY, COLORS, ICON_SIZES, getCardClasses, getStatusBadgeClasses } from '@/lib/design-tokens'
+import { typography, COLORS, ICON_SIZES, getCardClasses, getStatusBadgeClasses } from '@/lib/design-tokens'
 
 interface BillCardProps {
   id: string;
@@ -50,8 +50,8 @@ export function BillCard({
 
       <div className="flex items-start justify-between mb-6 relative z-10">
         <div className="flex-1 min-w-0">
-          <p className={TYPOGRAPHY.label}>Bill Period</p>
-          <h3 className={`${TYPOGRAPHY.h4} truncate`}>{period}</h3>
+          <p className={typography.label}>Bill Period</p>
+          <h3 className={`${typography.h4} truncate`}>{period}</h3>
         </div>
         <div className={cn(
           "p-2.5 rounded-xl transition-transform duration-300 group-hover:scale-110",
@@ -63,7 +63,7 @@ export function BillCard({
 
       <div className="space-y-4 mb-6 relative z-10">
         <div>
-          <p className={TYPOGRAPHY.label}>Total Amount</p>
+          <p className={typography.label}>Total Amount</p>
           <p className={cn(
             "text-2xl font-black tabular-nums tracking-tight",
             isOverdue ? "text-red-500" : status === 'PAID' ? "text-emerald-500" : "text-yellow-500"
@@ -74,7 +74,7 @@ export function BillCard({
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex-1">
-            <p className={TYPOGRAPHY.label}>Due Date</p>
+            <p className={typography.label}>Due Date</p>
             <p className={COLORS.textSecondary}>{formatDate(dueDate)}</p>
           </div>
           <div className={cn(

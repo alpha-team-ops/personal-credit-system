@@ -41,10 +41,10 @@ export function Header({ isSidebarCollapsed }: { isSidebarCollapsed?: boolean })
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-40 h-20 border-b transition-all duration-300',
-        'bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 backdrop-blur-md',
-        'dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 dark:border-slate-700/50',
-        'light:from-white light:via-slate-50 light:to-white ',
+        'fixed top-0 left-0 right-0 z-40 h-20 border-b transition-all duration-500 ease-out backdrop-blur-xl',
+        'bg-slate-900/60 border-slate-800/80',
+        'dark:bg-slate-950/60 dark:border-white/5',
+        'light:bg-white/70 light:border-slate-200/80',
         isSidebarCollapsed ? 'md:pl-20' : 'md:pl-64',
         'pl-0'
       )}
@@ -52,7 +52,7 @@ export function Header({ isSidebarCollapsed }: { isSidebarCollapsed?: boolean })
       <div className="h-full flex items-center justify-between px-6 md:px-8">
         {/* Left side - Title */}
         <div className="flex items-center">
-          <span className="font-bold text-slate-200 dark:text-slate-200 light:text-slate-900 text-xl tracking-tight">
+          <span className="font-extrabold text-slate-900 dark:text-slate-100 text-xl tracking-tight leading-none bg-gradient-to-r from-emerald-500 to-teal-500 dark:from-emerald-400 dark:to-teal-400 bg-clip-text text-transparent">
             {pageTitle}
           </span>
         </div>
@@ -68,11 +68,11 @@ export function Header({ isSidebarCollapsed }: { isSidebarCollapsed?: boolean })
                 placeholder="Search transactions, bills..."
                 className={cn(
                   'w-64 xl:w-80 pl-10 pr-4 py-2 rounded-xl text-sm transition-all duration-300',
-                  'bg-slate-800/40 dark:bg-slate-800/40 light:bg-slate-100',
-                  'border border-slate-200 dark:border-slate-700/50',
-                  'text-slate-200 dark:text-slate-200 light:text-slate-900',
-                  'placeholder-slate-500',
-                  'focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500/50 focus:w-80 xl:focus:w-96'
+                  'bg-slate-800/10 dark:bg-slate-900/20 light:bg-slate-100/50',
+                  'border border-slate-200 dark:border-white/5',
+                  'text-slate-900 dark:text-slate-100',
+                  'placeholder-slate-400 dark:placeholder-slate-500',
+                  'focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500/30 focus:w-80 xl:focus:w-96'
                 )}
                 onFocus={() => setSearchOpen(true)}
                 onBlur={() => setSearchOpen(false)}
@@ -87,9 +87,9 @@ export function Header({ isSidebarCollapsed }: { isSidebarCollapsed?: boolean })
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 className={cn(
                   'p-2 rounded-lg transition-all',
-                  'hover:bg-slate-700/50 dark:hover:bg-slate-700/50 light:hover:bg-slate-200',
-                  'text-slate-400 dark:text-slate-400 light:text-slate-600',
-                  'hover:text-slate-200 dark:hover:text-slate-200 light:hover:text-slate-900'
+                  'hover:bg-slate-700/30 dark:hover:bg-white/5 light:hover:bg-slate-200/50',
+                  'text-slate-500 dark:text-slate-400 light:text-slate-600',
+                  'hover:text-slate-900 dark:hover:text-slate-250 light:hover:text-slate-900'
                 )}
                 title={theme === 'dark' ? "Switch to Light Mode" : "Switch to Dark Mode"}
               >
@@ -104,33 +104,33 @@ export function Header({ isSidebarCollapsed }: { isSidebarCollapsed?: boolean })
             <button
               className={cn(
                 'relative p-2 rounded-lg transition-all',
-                'hover:bg-slate-700/50 dark:hover:bg-slate-700/50 light:hover:bg-slate-200',
-                'text-slate-400 dark:text-slate-400 light:text-slate-600',
-                'hover:text-slate-200 dark:hover:text-slate-200 light:hover:text-slate-900'
+                'hover:bg-slate-700/30 dark:hover:bg-white/5 light:hover:bg-slate-200/50',
+                'text-slate-500 dark:text-slate-400 light:text-slate-600',
+                'hover:text-slate-900 dark:hover:text-slate-200 light:hover:text-slate-900'
               )}
               onClick={() => setNotifOpen(!notifOpen)}
               title="Notifications"
             >
               <Bell className="w-5 h-5" />
-              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-red-500 animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.8)]" />
             </button>
 
             {/* Notification Dropdown */}
             {notifOpen && (
-              <div className="absolute right-0 top-full mt-2 w-96 rounded-lg shadow-xl border border-slate-200 dark:border-slate-700/50 bg-slate-900/95 dark:bg-slate-900/95 light:bg-white/95 backdrop-blur-md p-4 z-50">
-                <h3 className="font-semibold text-slate-200 dark:text-slate-200 light:text-slate-900 mb-3 text-sm">Notifications</h3>
+              <div className="absolute right-0 top-full mt-2 w-96 rounded-3xl shadow-xl border border-slate-200/80 dark:border-white/5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl p-5 z-50 animate-in fade-in slide-in-from-top-3 duration-300">
+                <h3 className="font-bold text-slate-900 dark:text-slate-100 mb-4 text-xs uppercase tracking-wider">Notifications</h3>
                 <div className="space-y-3 max-h-72 overflow-y-auto">
-                  <div className="p-3 rounded-lg bg-blue-500/10 dark:bg-blue-500/10 light:bg-blue-50 border border-blue-500/20 dark:border-blue-500/20 light:border-blue-200 transition-colors">
-                    <p className="text-sm text-slate-200 dark:text-slate-200 light:text-slate-900 font-medium">Bill Due Tomorrow</p>
-                    <p className="text-xs text-slate-400 dark:text-slate-400 light:text-slate-600 mt-1">Your credit card bill is due on 5 May 2026</p>
+                  <div className="p-3 rounded-2xl bg-blue-500/10 dark:bg-blue-500/10 light:bg-blue-50 border border-blue-500/20 dark:border-blue-500/20 light:border-blue-200 transition-colors">
+                    <p className="text-sm text-slate-900 dark:text-slate-200 font-bold">Bill Due Tomorrow</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Your credit card bill is due on 5 May 2026</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-yellow-500/10 dark:bg-yellow-500/10 light:bg-yellow-50 border border-yellow-500/20 dark:border-yellow-500/20 light:border-yellow-200 transition-colors">
-                    <p className="text-sm text-slate-200 dark:text-slate-200 light:text-slate-900 font-medium">High Utilization Alert</p>
-                    <p className="text-xs text-slate-400 dark:text-slate-400 light:text-slate-600 mt-1">You&apos;re using 75% of your credit limit</p>
+                  <div className="p-3 rounded-2xl bg-yellow-500/10 dark:bg-yellow-500/10 light:bg-yellow-50 border border-yellow-500/20 dark:border-yellow-500/20 light:border-yellow-200 transition-colors">
+                    <p className="text-sm text-slate-900 dark:text-slate-200 font-bold">High Utilization Alert</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">You&apos;re using 75% of your credit limit</p>
                   </div>
-                  <div className="p-3 rounded-lg bg-emerald-500/10 dark:bg-emerald-500/10 light:bg-emerald-50 border border-emerald-500/20 dark:border-emerald-500/20 light:border-emerald-200 transition-colors">
-                    <p className="text-sm text-slate-200 dark:text-slate-200 light:text-slate-900 font-medium">Payment Successful</p>
-                    <p className="text-xs text-slate-400 dark:text-slate-400 light:text-slate-600 mt-1">Your payment of Rp 1,000,000 has been processed</p>
+                  <div className="p-3 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/10 light:bg-emerald-50 border border-emerald-500/20 dark:border-emerald-500/20 light:border-emerald-200 transition-colors">
+                    <p className="text-sm text-slate-900 dark:text-slate-200 font-bold">Payment Successful</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Your payment of Rp 1,000,000 has been processed</p>
                   </div>
                 </div>
               </div>
@@ -170,7 +170,7 @@ export function Header({ isSidebarCollapsed }: { isSidebarCollapsed?: boolean })
 
             {/* User Menu Dropdown with Rich Profile Card */}
             {userMenuOpen && (
-              <div className="absolute right-0 top-full mt-3 w-80 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-slate-200 dark:border-slate-700/50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-300 origin-top-right">
+              <div className="absolute right-0 top-full mt-3 w-80 rounded-[2rem] shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-slate-200/80 dark:border-white/5 bg-white/95 dark:bg-slate-950/95 backdrop-blur-xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-300 origin-top-right">
                 {/* Header Background Pattern */}
                 <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-br from-emerald-500/10 dark:from-emerald-500/20 via-transparent to-transparent z-0" />
                 
