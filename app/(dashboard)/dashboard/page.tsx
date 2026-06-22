@@ -36,7 +36,7 @@ export default function DashboardPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
         <div>
           <h1 className={typography.pageTitle}>
-            Welcome back, {user?.fullName?.split(' ')[0] || 'John'}! 👋
+            Welcome back, {user?.fullName?.split(' ')[0] || 'John'}!
           </h1>
           <p className={typography.pageSubtitle}>
             Here&apos;s your financial overview for today

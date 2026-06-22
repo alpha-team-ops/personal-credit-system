@@ -35,7 +35,8 @@ const navSections = [
   {
     title: 'MAIN',
     items: [
-      { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+      { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+      { href: '/dashboard/analytics', label: 'Analytics', icon: PieChart },
       { href: '/accounts', label: 'Accounts', icon: Wallet, badge: 'accountCount' },
       { href: '/transactions', label: 'Transactions', icon: ArrowLeftRight, badge: 'unbilledCount' },
       { href: '/bills', label: 'Bills', icon: FileText, badge: 'overdueCount' },
@@ -50,15 +51,9 @@ const navSections = [
     ]
   },
   {
-    title: 'INSIGHTS',
+    title: 'REPORTS & MORE',
     items: [
-      { href: '/analytics', label: 'Analytics', icon: PieChart },
       { href: '/reports', label: 'Reports', icon: BarChart },
-    ]
-  },
-  {
-    title: 'SYSTEM',
-    items: [
       { href: '/bot', label: 'Bot Collector', icon: Bot, badge: 'botMode' },
       { href: '/activity', label: 'Activity Log', icon: History },
       { href: '/settings', label: 'Settings', icon: Settings },
